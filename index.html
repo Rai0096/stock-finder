@@ -101,6 +101,35 @@ function card(p, label, extra) {
 </div>`;
 }
 
+function candleSvg(rows, to, label, fs) {
+  if (!rows || !rows.length) return "";
+  const W = 640, H = 300, P = 30, n = rows.length, cw = (W - 2 * P) / n, numFs = fs >= 15 ? 11 : 9;
+  let lo = Math.min(...rows.map(r => r.l)), hi = Math.max(...rows.map(r => r.h));
+  if (to) { lo = Math.min(lo, to); hi = Math.max(hi, to); }
+  const pad = (hi - lo) * 0.1 || 0.5; lo -= pad; hi += pad;
+  const y = v => P + (hi - v) / (hi - lo) * (H - 2 * P);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" style="width:100%;height:auto;background:#fff">`;
+  if (to) {
+    s += `<line x1="${P}" x2="${W - P}" y1="${y(to)}" y2="${y(to)}" stroke="#6b4fd8" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+    s += `<text x="${W - P}" y="${y(to) - 5}" text-anchor="end" font-size="12" fill="#6b4fd8">True open ${Number(to).toFixed(2)}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const x = P + i * cw + cw / 2, up = r.c >= r.o, col = up ? "#2e7d32" : "#c62828";
+    s += `<line x1="${x}" x2="${x}" y1="${y(r.h)}" y2="${y(r.l)}" stroke="${col}" stroke-width="1"/>`;
+    const top = y(Math.max(r.o, r.c)), bot = y(Math.min(r.o, r.c));
+    s += `<rect x="${(x - cw * 0.3).toFixed(1)}" y="${top.toFixed(1)}" width="${(cw * 0.6).toFixed(1)}" height="${Math.max(1, bot - top).toFixed(1)}" fill="${col}"/>`;
+    s += `<text x="${x}" y="${(y(r.h) - 4).toFixed(1)}" text-anchor="middle" font-size="${numFs}" fill="#222">${r.s}</text>`;
+    if (r.mk) {
+      const below = r.mk === "week low";
+      const ty = below ? y(r.l) + 14 : y(r.h) - 16;
+      s += `<text x="${x}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="${numFs}" font-weight="bold" fill="#333">${esc(r.mk)}</text>`;
+    }
+  });
+  const step = Math.max(1, Math.round(n / 6));
+  rows.forEach((r, i) => { if (i % step === 0) s += `<text x="${(P + i * cw + cw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" fill="#666">${esc(r.t)}</text>`; });
+  return s + "</svg>";
+}
+
 async function load() {
   $("status").textContent = "Loading the newest results...";
   try {
@@ -111,7 +140,12 @@ async function load() {
     $("day").innerHTML = d.day.length ? d.day.map(p => card(p)).join("") : `<p class="mute">No day trade matches right now.</p>`;
     $("swing").innerHTML = d.swing.length ? d.swing.map(p => card(p)).join("") : `<p class="mute">No swing matches right now.</p>`;
     if (d.iwm) {
-      $("iwm").innerHTML = `<ul><li><b>Last price:</b> ${fmt(d.iwm.last)} stock price.</li><li><b>Swing check:</b> ${esc(d.iwm.reason_swing)}.</li><li><b>Day check:</b> ${esc(d.iwm.reason_day)}.</li></ul>`;
+      const ch = d.iwm.chart;
+      const charts = ch ? `
+<h3>15-minute candles (day chart, the main one)</h3>${candleSvg(ch.m15, ch.true_open, "IWM 15-minute candles", 15)}
+<h3>4-hour candles (swing chart)</h3>${candleSvg(ch.h4, ch.true_open, "IWM 4-hour candles", 10)}
+<p class="mute"><b>How to read it:</b> Green candles closed higher, red candles closed lower. The number on each candle is its Strat number: 1 means it stayed inside the candle before, 2 means it broke one side, 3 means it broke both sides. The purple dashed line is the true open, the Sunday 6pm stock price for the week. A sweep is a move past that line. The rules look for price to come back across it. "Week high" and "week low" mark the extremes so far this week.</p>` : `<p class="mute">Charts show up after the next update.</p>`;
+      $("iwm").innerHTML = `<ul><li><b>Last price:</b> ${fmt(d.iwm.last)} stock price.</li><li><b>Swing check:</b> ${esc(d.iwm.reason_swing)}.</li><li><b>Day check:</b> ${esc(d.iwm.reason_day)}.</li></ul>${charts}`;
     } else {
       $("iwm").innerHTML = `<p class="mute">IWM data isn't in the latest results yet.</p>`;
     }

@@ -33,6 +33,32 @@ def pull(sym, interval, period):
     return df
 
 
+def candles(df, n, cur):
+    """Last n finished candles with Strat numbers, plus the week's high and low marked."""
+    wk = rules.week_key(df.index)
+    wdf = df[wk == cur]
+    hi_t = wdf.high.idxmax() if len(wdf) else None
+    lo_t = wdf.low.idxmin() if len(wdf) else None
+    d = df.tail(n + 1)
+    rows = []
+    for i in range(1, len(d)):
+        c, p, ts = d.iloc[i], d.iloc[i - 1], d.index[i]
+        mk = "week high" if ts == hi_t else "week low" if ts == lo_t else ""
+        rows.append({"t": ts.strftime("%a %b %d %H:%M"), "o": round(float(c.open), 2), "h": round(float(c.high), 2),
+                     "l": round(float(c.low), 2), "c": round(float(c.close), 2),
+                     "s": int(rules.strat_number(c, p)), "mk": mk})
+    return rows
+
+
+def iwm_chart(m15):
+    """Data for the IWM learning chart: 4-hour and 15-minute candles and the weekly true open."""
+    cur = rules.week_key(m15.index)[-1]
+    wdf = m15[rules.week_key(m15.index) == cur]
+    to = round(float(wdf.open.iloc[0]), 2) if len(wdf) else None
+    h4 = rules.four_hour(m15)
+    return {"true_open": to, "h4": candles(h4, 30, cur), "m15": candles(m15, 60, cur)}
+
+
 def run(outdir):
     now = pd.Timestamp.now(tz=rules.NY).as_unit("ns")
     out = {"updated": now.strftime("%b %d, %Y at %I:%M %p") + " New York time",
@@ -67,7 +93,8 @@ def run(outdir):
                 out["skipped"].append(f"{sym} (day): {reason}")
             if sym == "IWM":
                 out["iwm"] = {"last": round(last, 2), "reason_swing": why if not s else "setup ready",
-                              "reason_day": reason if not live else "pattern ready"}
+                              "reason_day": reason if not live else "pattern ready",
+                              "chart": iwm_chart(m15)}
         except Exception as e:
             out["skipped"].append(f"{sym}: could not run the rules ({e})")
     out["swing"].sort(key=lambda x: -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"])))
