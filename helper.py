@@ -1,0 +1,83 @@
+"""Fetches history from Yahoo Finance and writes results.json for the stock finder page.
+
+Run with Trading Coach's bundled Python, so nothing else needs installing.
+Writes results.json next to this file's output folder, given as the first argument.
+All prices are stock prices, not option prices.
+"""
+import json, os, sys, datetime as dt
+import pandas as pd
+import yfinance as yf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import rules  # noqa: E402
+
+UNIVERSE = ("ADBE AMD ABNB GOOGL GOOG AMZN AEP AMGN ADI AAPL AMAT APP ARM ASML ALAB ADSK ADP AXON BKR BKNG AVGO "
+            "CDNS CTAS CSCO CCEP CMCSA CEG CPRT COST CRWD CSX DDOG FANG DASH EA EXC FAST FER FTNT GEHC GILD HON IDXX "
+            "INTC INTU ISRG KDP KLAC KHC LRCX LIN LITE MAR MRVL MELI META MU MSFT MSTR MDLZ MPWR MNST NBIS NFLX NVDA "
+            "NXPI ORLY PCAR PLTR PANW PAYX PYPL PDD PEP QCOM REGN RKLB ROP ROST SNDK STX SHOP SBUX SNPS TMUS TTWO TER "
+            "TSLA TXN TRI VRTX WMT WBD WDC WDAY XEL ANT GM HLT KMB MDLN IWM").split()
+
+
+def pull(sym, interval, period):
+    df = yf.download(sym, interval=interval, period=period, auto_adjust=False, progress=False, prepost=True)
+    if df is None or df.empty:
+        raise ValueError("no data")
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = [c[0] for c in df.columns]
+    df = df.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
+    idx = df.index
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    df.index = idx.tz_convert(rules.NY)
+    return df
+
+
+def run(outdir):
+    now = pd.Timestamp.now(tz=rules.NY)
+    out = {"updated": now.strftime("%b %d, %Y at %I:%M %p") + " New York time",
+           "swing": [], "day": [], "skipped": [], "iwm": None}
+    for sym in UNIVERSE:
+        try:
+            m15 = pull(sym, "15m", "60d")
+            daily = pull(sym, "1d", "1y")
+        except Exception as e:  # network or missing data
+            out["skipped"].append(f"{sym}: data failed to load ({e})")
+            continue
+        last = float(daily.close.iloc[-1])
+        vol = float(daily.volume.tail(20).mean())
+        if last < 5 or vol < 1e6:
+            out["skipped"].append(f"{sym}: under $5 or low volume, left out")
+            continue
+        try:
+            s, why, _ = rules.weekly_now(m15, daily, now)
+            if s:
+                out["swing"].append({"sym": sym, "dir": s.dir, "entry": round(float(s.entry), 2),
+                                     "target": round(float(s.target), 2), "exit": round(float(s.exit), 2),
+                                     "why": s.why})
+            else:
+                out["skipped"].append(f"{sym} (swing): {why}")
+            past, live, reason = rules.day_trades(m15, now)
+            if live:
+                out["day"].append({"sym": sym, "dir": live.dir, "entry": round(float(live.entry), 2),
+                                   "target": round(float(live.target), 2), "exit": round(float(live.exit), 2),
+                                   "why": live.why, "grade": live.grade})
+            else:
+                out["skipped"].append(f"{sym} (day): {reason}")
+            if sym == "IWM":
+                out["iwm"] = {"last": round(last, 2), "reason_swing": why if not s else "setup ready",
+                              "reason_day": reason if not live else "pattern ready"}
+        except Exception as e:
+            out["skipped"].append(f"{sym}: could not run the rules ({e})")
+    out["swing"].sort(key=lambda x: -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"])))
+    out["day"].sort(key=lambda x: (x["grade"] != "Strong", -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"]))))
+    out["swing"] = out["swing"][:5]
+    out["day"] = out["day"][:5]
+    with open(os.path.join(outdir, "results.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    print(f"Done. {len(out['swing'])} swing and {len(out['day'])} day picks. Results saved.")
+
+
+if __name__ == "__main__":
+    target = sys.argv[1] if len(sys.argv) > 1 else HERE
+    run(target)

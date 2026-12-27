@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock finder: Power of 3 and Strat</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#12141a);--card:light-dark(#fff,#1b1e26);--ink:light-dark(#1b1d22,#eceef3);--mute:light-dark(#5d6370,#9aa1af);--call:light-dark(#0f7a5f,#3fd1a6);--put:light-dark(#b3361f,#ff7a5c);--line:light-dark(#e2e1dc,#2a2e38);--warn:light-dark(#fff4d6,#3a3218);--warnink:light-dark(#6b5000,#ffd98a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif;padding:20px 16px}
+main{max-width:960px;margin:auto}
+h1{font-size:30px;margin:6px 0}
+h2{font-size:22px;margin:0 0 4px}
+.warn{background:var(--warn);color:var(--warnink);padding:14px 16px;border-radius:10px;margin:14px 0}
+.note{background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:10px;margin:14px 0}
+.note ol{margin:6px 0 0;padding-left:20px}
+button{font:700 22px system-ui,sans-serif;min-height:64px;padding:0 24px;border:0;border-radius:12px;background:var(--call);color:#fff;cursor:pointer}
+button:disabled{background:#8a8f9c}
+.refresh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.stamp{font-size:18px}.stamp b{font-size:20px}
+.mute{color:var(--mute);font-size:15px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.card{border-top:1px solid var(--line);padding:14px 0}
+.pick{font-size:18px;font-weight:700}
+.call{color:var(--call);font-weight:700}.put{color:var(--put);font-weight:700}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.prices div{background:var(--bg);border-radius:8px;padding:10px}
+.prices span{display:block;font-size:13px;color:var(--mute)}
+.prices strong{font-size:18px;white-space:nowrap}
+ul{padding-left:20px;margin:6px 0}
+#skipped{font-size:13px;color:var(--mute);white-space:pre-wrap}
+footer{margin:26px 0 10px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Stock finder: Power of 3 and Strat</h1>
+
+<div class="warn">
+<b>Read this first.</b> This page is for learning only. It is not financial advice, and signals can lose money. Prices come from Yahoo Finance, a public source, not from a broker, and they can be delayed or wrong. Check every price with your broker before you buy or sell anything.
+</div>
+
+<div class="note">
+<b>How to use this page</b>
+<ol>
+<li>Press the big green <strong>Refresh prices</strong> button.</li>
+<li>Look at the bold <strong>Last refresh</strong> time. Results update about every 5 minutes on their own.</li>
+<li>Read the day trade picks and the swing trade picks. Open TradingView: the <strong>15-minute</strong> chart for day trades and the <strong>4-hour</strong> chart for swing trades.</li>
+</ol>
+</div>
+
+<div class="refresh">
+<button id="refresh" type="button">Refresh prices</button>
+<div class="stamp"><b id="stamp">Last refresh: loading...</b><br><span class="mute" id="status"></span></div>
+</div>
+
+<section>
+<h2>Day trades today</h2>
+<p class="mute">Strat patterns on the 15-minute chart, in the direction of the 4-hour chart. Up to five.</p>
+<div id="day"></div>
+</section>
+
+<section>
+<h2>Swing trades this week</h2>
+<p class="mute">Power of 3 (AMD) on the 4-hour chart, using the weekly true open. Up to five.</p>
+<div id="swing"></div>
+</section>
+
+<section>
+<h2>IWM: what it's doing now</h2>
+<p class="mute">Shown every time, whether or not IWM meets the rules.</p>
+<div id="iwm"></div>
+</section>
+
+<section>
+<h2>Checked and left out</h2>
+<p class="mute" id="count"></p>
+<details><summary>Show the details</summary><div id="skipped"></div></details>
+</section>
+
+<footer>For learning only. Not financial advice. Signals can lose money. Check prices with your broker before trading.</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => "$" + Number(n).toFixed(2);
+
+function card(p, label, extra) {
+  const dir = p.dir === 1 ? "Call" : "Put";
+  const cls = p.dir === 1 ? "call" : "put";
+  const tag = p.grade ? ` · ${esc(p.grade)}` : "";
+  return `<div class="card">
+<div><span class="pick">${esc(p.sym)}</span> <span class="${cls}">${dir}</span>${tag}</div>
+<div class="prices">
+<div><span>Entry (stock price)</span><strong>${fmt(p.entry)}</strong></div>
+<div><span>Target (stock price)</span><strong>${fmt(p.target)}</strong></div>
+<div><span>Get out (stock price)</span><strong>${fmt(p.exit)}</strong></div>
+</div>
+<ul><li>${esc(p.why)}</li><li class="mute">Risks: earnings or news can move the stock. Check the chart and the news first.</li></ul>
+</div>`;
+}
+
+async function load() {
+  $("status").textContent = "Loading the newest results...";
+  try {
+    const r = await fetch("results.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    $("stamp").textContent = "Last refresh: " + d.updated;
+    $("day").innerHTML = d.day.length ? d.day.map(p => card(p)).join("") : `<p class="mute">No day trade matches right now.</p>`;
+    $("swing").innerHTML = d.swing.length ? d.swing.map(p => card(p)).join("") : `<p class="mute">No swing matches right now.</p>`;
+    if (d.iwm) {
+      $("iwm").innerHTML = `<ul><li><b>Last price:</b> ${fmt(d.iwm.last)} stock price.</li><li><b>Swing check:</b> ${esc(d.iwm.reason_swing)}.</li><li><b>Day check:</b> ${esc(d.iwm.reason_day)}.</li></ul>`;
+    } else {
+      $("iwm").innerHTML = `<p class="mute">IWM data isn't in the latest results yet.</p>`;
+    }
+    $("count").textContent = `${d.day.length} day and ${d.swing.length} swing matches. ${d.skipped.length} stock checks were left out.`;
+    $("skipped").textContent = d.skipped.join("\n");
+    $("status").textContent = "Done. Press again any time to reload the newest results.";
+  } catch (e) {
+    $("status").textContent = "Could not load the results: " + e.message + ". Try again in a minute.";
+  }
+}
+$("refresh").addEventListener("click", () => { $("refresh").disabled = true; load().finally(() => { $("refresh").disabled = false; }); });
+load();
+</script>
+</body>
+</html>
