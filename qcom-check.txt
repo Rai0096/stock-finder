@@ -1,23 +1,25 @@
-QCOM daily trend check, using the stock finder rules
-Pulled Dec 27, 2026 02:22 PM New York time
+QCOM daily trend check, raw Yahoo daily dates (no time zone change)
+Pulled Dec 27, 2026 02:26 PM New York time
+Raw index: tz=None, first=2025-12-26 00:00:00, last=2026-12-24 00:00:00
 
 Trend rule: up if close is above the 20-day average and that average rose over the last 5 days;
 down if close is below it and the average fell; otherwise mixed (skipped).
 
 Day        Close   20-day avg   Avg 5 days earlier   Slope    Trend
-Tue Dec 01    166.60      167.99              168.18    -0.19   down
-Wed Dec 02    169.03      167.78              167.46    +0.32   up
-Thu Dec 03    161.97      168.04              167.15    +0.89   mixed
-Sun Dec 06    155.93      167.57              167.45    +0.12   mixed
-Mon Dec 07    156.70      166.83              167.88    -1.05   down
-Tue Dec 08    160.97      166.20              167.99    -1.79   down
-Wed Dec 09    151.96      164.97              167.78    -2.81   down
-Thu Dec 10    155.65      163.90              168.04    -4.15   down
-Sun Dec 13    148.35      162.69              167.57    -4.88   down
-Mon Dec 14    145.98      161.56              166.83    -5.27   down
-Tue Dec 15    157.21      161.09              166.20    -5.11   down
-Wed Dec 16    168.01      161.50              164.97    -3.47   mixed
-Thu Dec 17    168.85      161.84              163.90    -2.05   mixed
+Tue Dec 01    170.67      167.88              169.14    -1.26   mixed
+Wed Dec 02    166.60      167.99              168.18    -0.19   down
+Thu Dec 03    169.03      167.78              167.46    +0.32   up
+Fri Dec 04    161.97      168.04              167.15    +0.89   mixed
+Mon Dec 07    155.93      167.57              167.45    +0.12   mixed
+Tue Dec 08    156.70      166.83              167.88    -1.05   down
+Wed Dec 09    160.97      166.20              167.99    -1.79   down
+Thu Dec 10    151.96      164.97              167.78    -2.81   down
+Fri Dec 11    155.65      163.90              168.04    -4.15   down
+Mon Dec 14    148.35      162.69              167.57    -4.88   down
+Tue Dec 15    145.98      161.56              166.83    -5.27   down
+Wed Dec 16    157.21      161.09              166.20    -5.11   down
+Thu Dec 17    168.01      161.50              164.97    -3.47   mixed
+Fri Dec 18    168.85      161.84              163.90    -2.05   mixed
 
-Week of Dec 14 uses the last finished day before it: Sun Dec 13.
-  Close 148.35, 20-day average 162.69, slope -4.88, trend: down.
+Week of Dec 14 uses the last finished day before it: Fri Dec 11.
+  Close 155.65, 20-day average 163.90, slope -4.15, trend: down.
