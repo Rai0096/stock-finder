@@ -27,6 +27,12 @@ def pull(sym, interval, period):
         df.columns = [c[0] for c in df.columns]
     df = df.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
     idx = df.index
+    if interval == "1d":
+        # Daily candles are dated by their trading day. Converting time zones would move them back a day.
+        if idx.tz is not None:
+            idx = idx.tz_localize(None)
+        df.index = idx.normalize().tz_localize(rules.NY).as_unit("ns")
+        return df
     if idx.tz is None:
         idx = idx.tz_localize("UTC")
     df.index = idx.tz_convert(rules.NY).as_unit("ns")
