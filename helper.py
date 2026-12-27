@@ -33,7 +33,7 @@ def pull(sym, interval, period):
     return df
 
 
-def candles(df, n, cur, to):
+def candles(df, n, cur, to, pat_ts=None):
     """Last n finished candles with Strat numbers. If the week went past the true open, the furthest poke is marked as a sweep."""
     wk = rules.week_key(df.index)
     wdf = df[wk == cur]
@@ -54,17 +54,25 @@ def candles(df, n, cur, to):
         c, p, ts = d.iloc[i], d.iloc[i - 1], d.index[i]
         rows.append({"t": ts.strftime("%a %b %d %H:%M"), "o": round(float(c.open), 2), "h": round(float(c.high), 2),
                      "l": round(float(c.low), 2), "c": round(float(c.close), 2),
-                     "s": int(rules.strat_number(c, p)), "mk": marks.get(ts, "")})
+                     "s": int(rules.strat_number(c, p)), "mk": marks.get(ts, ""), "pat": ts == pat_ts})
     return rows
 
 
-def iwm_chart(m15):
-    """Data for the IWM learning chart: 4-hour and 15-minute candles and the weekly true open."""
+def iwm_chart(m15, cand=None):
+    """Data for the IWM learning chart: 4-hour and 15-minute candles, the weekly true open, and the 15-minute pattern found."""
     cur = rules.week_key(m15.index)[-1]
     wdf = m15[rules.week_key(m15.index) == cur]
     to = round(float(wdf.open.iloc[0]), 2) if len(wdf) else None
     h4 = rules.four_hour(m15)
-    return {"true_open": to, "h4": candles(h4, 30, cur, to), "m15": candles(m15, 60, cur, to)}
+    pat = None
+    pat_ts = None
+    if cand is not None:
+        pat_ts = cand.when - rules.M15
+        pat = {"name": cand.pattern, "dir": cand.dir, "entry": round(float(cand.entry), 2),
+               "target": round(float(cand.target), 2), "exit": round(float(cand.exit), 2),
+               "gain": round(float(cand.gain), 2), "risk": round(float(cand.risk), 2),
+               "time": cand.when.strftime("%a %b %d %H:%M")}
+    return {"true_open": to, "h4": candles(h4, 30, cur, to), "m15": candles(m15, 60, cur, to, pat_ts), "pattern": pat}
 
 
 def run(outdir):
@@ -92,7 +100,7 @@ def run(outdir):
                                      "why": s.why})
             else:
                 out["skipped"].append(f"{sym} (swing): {why}")
-            past, live, reason = rules.day_trades(m15, now)
+            past, live, reason, cand = rules.day_trades(m15, now)
             if live:
                 out["day"].append({"sym": sym, "dir": live.dir, "entry": round(float(live.entry), 2),
                                    "target": round(float(live.target), 2), "exit": round(float(live.exit), 2),
@@ -102,7 +110,7 @@ def run(outdir):
             if sym == "IWM":
                 out["iwm"] = {"last": round(last, 2), "reason_swing": why if not s else "setup ready",
                               "reason_day": reason if not live else "pattern ready",
-                              "chart": iwm_chart(m15)}
+                              "chart": iwm_chart(m15, cand)}
         except Exception as e:
             out["skipped"].append(f"{sym}: could not run the rules ({e})")
     out["swing"].sort(key=lambda x: -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"])))

@@ -120,6 +120,17 @@ function candleSvg(rows, to, label, fs) {
     const top = y(Math.max(r.o, r.c)), bot = y(Math.min(r.o, r.c));
     s += `<rect x="${(x - cw * 0.3).toFixed(1)}" y="${top.toFixed(1)}" width="${(cw * 0.6).toFixed(1)}" height="${Math.max(1, bot - top).toFixed(1)}" fill="${col}"/>`;
     s += `<text x="${x}" y="${(y(r.h) - 4).toFixed(1)}" text-anchor="middle" font-size="${numFs}" fill="#222">${r.s}</text>`;
+    if (r.pat) {
+      s += `<circle cx="${x}" cy="${((top + bot) / 2).toFixed(1)}" r="${(cw * 0.9).toFixed(1)}" fill="none" stroke="#e07a00" stroke-width="2"/>`;
+      s += `<line x1="${x + cw * 0.6}" y1="${(y(r.h) - 14).toFixed(1)}" x2="${x + cw * 0.9}" y2="${(top - cw * 0.6).toFixed(1)}" stroke="#e07a00" stroke-width="1.5"/>`;
+      s += `<text x="${(x - cw * 2.2).toFixed(1)}" y="${(Math.max(14, y(r.h) - 18)).toFixed(1)}" font-size="${numFs + 1}" font-weight="bold" fill="#e07a00">Strat pattern found</text>`;
+    }
+    if (r.mk && r.mk.startsWith("sweep")) {
+      s += `<circle cx="${x}" cy="${((top + bot) / 2).toFixed(1)}" r="${(cw * 1.1).toFixed(1)}" fill="none" stroke="#6b4fd8" stroke-width="2"/>`;
+      const up = r.mk === "sweep up";
+      const ay = up ? y(r.h) - 22 : y(r.l) + 22;
+      s += `<text x="${(x + cw * 1.6).toFixed(1)}" y="${ay.toFixed(1)}" font-size="${numFs + 1}" font-weight="bold" fill="#6b4fd8">Sweep</text>`;
+    }
     if (r.mk) {
       const below = r.mk === "week low" || r.mk === "sweep down";
       const ty = below ? y(r.l) + 14 : y(r.h) - 16;
@@ -129,6 +140,20 @@ function candleSvg(rows, to, label, fs) {
   const step = Math.max(1, Math.round(n / 6));
   rows.forEach((r, i) => { if (i % step === 0) s += `<text x="${(P + i * cw + cw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" fill="#666">${esc(r.t)}</text>`; });
   return s + "</svg>";
+}
+
+function patternBox(p) {
+  if (!p) return `<p class="mute">The rules found no 15-minute Strat pattern on the latest candle, so there is nothing to circle.</p>`;
+  const ratio = p.gain > 0 ? (p.risk / p.gain).toFixed(1) + " times the gain" : "more than the gain, with no room to the target";
+  return `<div class="card">
+<div><b>Pattern found on the 15-minute chart (orange circle):</b> ${esc(p.name)}, finished ${esc(p.time)}</div>
+<ul>
+<li><b>Why the rules skipped it:</b> the target is ${fmt(p.gain)} away from the entry, but the get-out is ${fmt(p.risk)} away. The risk is ${esc(ratio)}. The rules only take a setup when the gain is at least as large as the risk.</li>
+<li><b>Levels the rules would have used (stock price):</b> entry ${fmt(p.entry)}, target ${fmt(p.target)}, get out ${fmt(p.exit)}.</li>
+<li><b>My recommendation, for learning:</b> do not enter this one. The gain is too small for the risk. Study the next pattern where the get-out is closer to the entry than the target is.</li>
+</ul>
+<p class="mute">Learning only. Not financial advice, and not an order. Check the chart on TradingView before any trade.</p>
+</div>`;
 }
 
 async function load() {
@@ -146,7 +171,7 @@ async function load() {
 <h3>15-minute candles (day chart, the main one)</h3>${candleSvg(ch.m15, ch.true_open, "IWM 15-minute candles", 15)}
 <h3>4-hour candles (swing chart)</h3>${candleSvg(ch.h4, ch.true_open, "IWM 4-hour candles", 10)}
 <p class="mute"><b>How to read it:</b> Green candles closed higher, red candles closed lower. The number on each candle is its Strat number: 1 means it stayed inside the candle before, 2 means it broke one side, 3 means it broke both sides. The purple dashed line is the true open, the Sunday 6pm stock price for the week. The sweep label marks the furthest move past that line this week. For a sweep, the rules look for price to come back across the line. "Week high" and "week low" appear when the week stayed on one side of the line.</p>` : `<p class="mute">Charts show up after the next update.</p>`;
-      $("iwm").innerHTML = `<ul><li><b>Last price:</b> ${fmt(d.iwm.last)} stock price.</li><li><b>Swing check:</b> ${esc(d.iwm.reason_swing)}.</li><li><b>Day check:</b> ${esc(d.iwm.reason_day)}.</li></ul>${charts}`;
+      $("iwm").innerHTML = `<ul><li><b>Last price:</b> ${fmt(d.iwm.last)} stock price.</li><li><b>Swing check:</b> ${esc(d.iwm.reason_swing)}.</li><li><b>Day check:</b> ${esc(d.iwm.reason_day)}.</li></ul>${charts}${ch ? patternBox(ch.pattern) : ""}`;
     } else {
       $("iwm").innerHTML = `<p class="mute">IWM data isn't in the latest results yet.</p>`;
     }

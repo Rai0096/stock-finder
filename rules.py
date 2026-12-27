@@ -233,7 +233,7 @@ def day_trades(m15, now):
              "week": all_m.open.groupby(wk.values).transform("first"),
              "month": all_m.open.groupby(mo.values).transform("first")}
     first_month = mo.iloc[0]
-    past, live, reason = [], None, "no Strat pattern on the latest 15-minute candle"
+    past, live, reason, cand = [], None, "no Strat pattern on the latest 15-minute candle", None
     rows = list(reg.itertuples())
     busy_until = None
     for i in range(3, len(rows)):
@@ -255,7 +255,9 @@ def day_trades(m15, now):
         name, goal = hit
         s = Setup("day trade", d, c.high if d == 1 else c.low, goal, c.low if d == 1 else c.high, done, pattern=name)
         if s.gain <= 0 or s.risk <= 0 or s.risk > s.gain:
-            if is_last: reason = "15-minute pattern found, but the risk is larger than the gain"
+            if is_last:
+                reason = "15-minute pattern found, but the risk is larger than the gain"
+                cand = s
             continue
         s.against = [n for n, o in opens.items() if (c.close - o[c.Index]) * d <= 0]
         s.grade = "4-hour setup" if s.against else "Strong"
@@ -283,7 +285,7 @@ def day_trades(m15, now):
         busy_until = (r.Index if r is not None else rest[-1].Index) + M15
         grade = s.grade if mo[c.Index] != first_month else "unknown"
         past.append((outcome(held, s), grade, done))
-    return past, live, reason
+    return past, live, reason, cand
 
 
 def tally(results):
