@@ -83,11 +83,10 @@ def walk(bars, s):
 
 
 def weekly_week(m15, h4, facts, monday, now):
-    """Run Step 1 on one trading week. Returns (setup or None, reason, rules passed)."""
+    """Run Step 1 on one trading week. The side that swept the true open sets the direction. Returns (setup or None, reason, rules passed)."""
     in_week = h4[week_key(h4.index) == monday]
     if in_week.empty:
         return None, "no prices yet this week", 0
-    start = in_week.index[0]
     true_open = in_week.open.iloc[0]
     old = facts[facts.index < monday]
     last_week = old[old.index >= monday - pd.Timedelta(days=7)]
@@ -95,14 +94,12 @@ def weekly_week(m15, h4, facts, monday, now):
         return None, "last week's candles are missing", 0
     hi, lo = last_week.high.max(), last_week.low.min()
 
-    # Both directions are followed all week. The trend, from the last finished day, picks which one counts.
+    # Both directions are followed all week. Whichever side swept the true open is the direction.
     extreme = {1: None, -1: None}
-    d = 0
     for t, c in in_week.iterrows():
         f = before(facts, t.tz_localize(None).normalize())
         if f is None or pd.isna(f.atr) or pd.isna(f.avg):
             return None, "not enough daily candles", 0
-        d = int(f.trend)
         finished = t + pd.Timedelta(hours=4) <= now
         fresh = {1: False, -1: False}
         for side in (1, -1):
@@ -112,23 +109,23 @@ def weekly_week(m15, h4, facts, monday, now):
                     extreme[side], fresh[side] = far, True
             else:
                 extreme[side] = min(extreme[side], far) if side == 1 else max(extreme[side], far)
-        # Confirmation has to come on a later, finished candle.
-        if d and finished and extreme[d] is not None and not fresh[d] and (c.close - true_open) * d > 0:
-            s = Setup("weekly swing", d, c.close, hi if d == 1 else lo, extreme[d], t + pd.Timedelta(hours=4))
-            side, back = ("below", "above") if d == 1 else ("above", "below")
-            s.why = (f"The daily trend is {'up' if d == 1 else 'down'}. Price made a fake move {side} the true open "
-                     f"(stock price ${true_open:,.2f}), then a 4-hour candle finished back {back} it.")
-            if s.gain <= 0:
-                return None, f"price was already past last week's {'high' if d == 1 else 'low'} when the setup confirmed", 4
-            if s.risk > s.gain:
-                return None, f"risk was larger than the gain (gain is {s.ratio:.1f} times the risk)", 4
-            return s, "", 5
-    if d == 0:
-        return None, "daily trend is mixed", 1
-    way = "up" if d == 1 else "down"
-    if extreme[d] is None:
-        return None, f"daily trend is {way}, but there was no big enough sweep of the true open", 2
-    return None, f"swept the true open, but no 4-hour candle finished back past it ({way} trend)", 3
+        # Confirmation has to come on a later, finished candle, back across the true open.
+        for side in (1, -1):
+            if extreme[side] is None or fresh[side] or not finished:
+                continue
+            if (c.close - true_open) * side > 0:
+                s = Setup("weekly swing", side, c.close, hi if side == 1 else lo, extreme[side], t + pd.Timedelta(hours=4))
+                side_word, back = ("below", "above") if side == 1 else ("above", "below")
+                s.why = (f"The sweep was {side_word} the true open (stock price ${true_open:,.2f}), "
+                         f"then a 4-hour candle finished back {back} it.")
+                if s.gain <= 0:
+                    return None, f"price was already past last week's {'high' if side == 1 else 'low'} when the setup confirmed", 4
+                if s.risk > s.gain:
+                    return None, f"risk was larger than the gain (gain is {s.ratio:.1f} times the risk)", 4
+                return s, "", 5
+    if extreme[1] is None and extreme[-1] is None:
+        return None, "no big enough sweep of the true open", 2
+    return None, "swept the true open, but no 4-hour candle finished back across it", 3
 
 
 def weekly_now(m15, daily, now):
