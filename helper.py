@@ -41,6 +41,7 @@ def run(outdir):
         try:
             m15 = pull(sym, "15m", "60d")
             daily = pull(sym, "1d", "1y")
+            daily.index = daily.index.tz_localize(None).normalize()
         except Exception as e:  # network or missing data
             out["skipped"].append(f"{sym}: data failed to load ({e})")
             continue
