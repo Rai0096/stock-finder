@@ -1,0 +1,26 @@
+name: Pick test (no publish)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy
+      - run: python compare_picks.py
+      - name: Save the comparison on this branch only
+        run: |
+          git config user.name "stock-finder-bot"
+          git config user.email "stock-finder-bot@users.noreply.github.com"
+          git add pick-compare.txt
+          git commit -m "Pick comparison (test)" || echo "nothing new"
+          git push origin HEAD:pick-test
