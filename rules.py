@@ -82,7 +82,7 @@ def walk(bars, s):
     return None, None
 
 
-def weekly_week(m15, h4, facts, monday, now):
+def weekly_week(m15, h4, facts, monday, now, keep_risky=False):
     """Run Step 1 on one trading week. The side that swept the true open sets the direction. Returns (setup or None, reason, rules passed)."""
     in_week = h4[week_key(h4.index) == monday]
     if in_week.empty:
@@ -120,7 +120,7 @@ def weekly_week(m15, h4, facts, monday, now):
                          f"then a 4-hour candle finished back {back} it.")
                 if s.gain <= 0:
                     return None, f"price was already past last week's {'high' if side == 1 else 'low'} when the setup confirmed", 4
-                if s.risk > s.gain:
+                if s.risk > s.gain and not keep_risky:
                     return None, f"risk was larger than the gain (gain is {s.ratio:.1f} times the risk)", 4
                 return s, "", 5
     if extreme[1] is None and extreme[-1] is None:
@@ -155,7 +155,7 @@ def weekly_past(m15, daily, now):
     for w in weeks:
         if w >= this:
             continue
-        s, _, _ = weekly_week(m15, h4, facts, w, now)
+        s, _, _ = weekly_week(m15, h4, facts, w, now, keep_risky=True)   # the indicator counts these as filled
         if not s:
             continue
         days = [d for d in daily.index if d > s.when.tz_localize(None).normalize()][:HOLD_DAYS]
