@@ -29,12 +29,12 @@ def pull(sym, interval, period):
     idx = df.index
     if idx.tz is None:
         idx = idx.tz_localize("UTC")
-    df.index = idx.tz_convert(rules.NY)
+    df.index = idx.tz_convert(rules.NY).as_unit("ns")
     return df
 
 
 def run(outdir):
-    now = pd.Timestamp.now(tz=rules.NY)
+    now = pd.Timestamp.now(tz=rules.NY).as_unit("ns")
     out = {"updated": now.strftime("%b %d, %Y at %I:%M %p") + " New York time",
            "swing": [], "day": [], "skipped": [], "iwm": None}
     for sym in UNIVERSE:
