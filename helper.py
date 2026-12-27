@@ -33,20 +33,28 @@ def pull(sym, interval, period):
     return df
 
 
-def candles(df, n, cur):
-    """Last n finished candles with Strat numbers, plus the week's high and low marked."""
+def candles(df, n, cur, to):
+    """Last n finished candles with Strat numbers. If the week went past the true open, the furthest poke is marked as a sweep."""
     wk = rules.week_key(df.index)
     wdf = df[wk == cur]
-    hi_t = wdf.high.idxmax() if len(wdf) else None
-    lo_t = wdf.low.idxmin() if len(wdf) else None
+    marks = {}
+    if len(wdf):
+        hi_t, lo_t = wdf.high.idxmax(), wdf.low.idxmin()
+        hi, lo = float(wdf.high.max()), float(wdf.low.min())
+        if to is not None and hi > to and hi - to >= to - lo:
+            marks[hi_t] = "sweep up"
+        elif to is not None and lo < to:
+            marks[lo_t] = "sweep down"
+        else:
+            marks[hi_t] = "week high"
+            marks[lo_t] = "week low"
     d = df.tail(n + 1)
     rows = []
     for i in range(1, len(d)):
         c, p, ts = d.iloc[i], d.iloc[i - 1], d.index[i]
-        mk = "week high" if ts == hi_t else "week low" if ts == lo_t else ""
         rows.append({"t": ts.strftime("%a %b %d %H:%M"), "o": round(float(c.open), 2), "h": round(float(c.high), 2),
                      "l": round(float(c.low), 2), "c": round(float(c.close), 2),
-                     "s": int(rules.strat_number(c, p)), "mk": mk})
+                     "s": int(rules.strat_number(c, p)), "mk": marks.get(ts, "")})
     return rows
 
 
@@ -56,7 +64,7 @@ def iwm_chart(m15):
     wdf = m15[rules.week_key(m15.index) == cur]
     to = round(float(wdf.open.iloc[0]), 2) if len(wdf) else None
     h4 = rules.four_hour(m15)
-    return {"true_open": to, "h4": candles(h4, 30, cur), "m15": candles(m15, 60, cur)}
+    return {"true_open": to, "h4": candles(h4, 30, cur, to), "m15": candles(m15, 60, cur, to)}
 
 
 def run(outdir):

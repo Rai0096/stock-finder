@@ -120,7 +120,7 @@ function candleSvg(rows, to, label, fs) {
     s += `<rect x="${(x - cw * 0.3).toFixed(1)}" y="${top.toFixed(1)}" width="${(cw * 0.6).toFixed(1)}" height="${Math.max(1, bot - top).toFixed(1)}" fill="${col}"/>`;
     s += `<text x="${x}" y="${(y(r.h) - 4).toFixed(1)}" text-anchor="middle" font-size="${numFs}" fill="#222">${r.s}</text>`;
     if (r.mk) {
-      const below = r.mk === "week low";
+      const below = r.mk === "week low" || r.mk === "sweep down";
       const ty = below ? y(r.l) + 14 : y(r.h) - 16;
       s += `<text x="${x}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="${numFs}" font-weight="bold" fill="#333">${esc(r.mk)}</text>`;
     }
@@ -144,7 +144,7 @@ async function load() {
       const charts = ch ? `
 <h3>15-minute candles (day chart, the main one)</h3>${candleSvg(ch.m15, ch.true_open, "IWM 15-minute candles", 15)}
 <h3>4-hour candles (swing chart)</h3>${candleSvg(ch.h4, ch.true_open, "IWM 4-hour candles", 10)}
-<p class="mute"><b>How to read it:</b> Green candles closed higher, red candles closed lower. The number on each candle is its Strat number: 1 means it stayed inside the candle before, 2 means it broke one side, 3 means it broke both sides. The purple dashed line is the true open, the Sunday 6pm stock price for the week. A sweep is a move past that line. The rules look for price to come back across it. "Week high" and "week low" mark the extremes so far this week.</p>` : `<p class="mute">Charts show up after the next update.</p>`;
+<p class="mute"><b>How to read it:</b> Green candles closed higher, red candles closed lower. The number on each candle is its Strat number: 1 means it stayed inside the candle before, 2 means it broke one side, 3 means it broke both sides. The purple dashed line is the true open, the Sunday 6pm stock price for the week. The sweep label marks the furthest move past that line this week. For a sweep, the rules look for price to come back across the line. "Week high" and "week low" appear when the week stayed on one side of the line.</p>` : `<p class="mute">Charts show up after the next update.</p>`;
       $("iwm").innerHTML = `<ul><li><b>Last price:</b> ${fmt(d.iwm.last)} stock price.</li><li><b>Swing check:</b> ${esc(d.iwm.reason_swing)}.</li><li><b>Day check:</b> ${esc(d.iwm.reason_day)}.</li></ul>${charts}`;
     } else {
       $("iwm").innerHTML = `<p class="mute">IWM data isn't in the latest results yet.</p>`;
