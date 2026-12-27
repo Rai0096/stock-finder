@@ -1,5 +1,5 @@
 {
- "updated": "Dec 27, 2026 at 03:32 PM New York time",
+ "updated": "Dec 27, 2026 at 05:24 PM New York time",
  "swing": [
   {
    "sym": "AVGO",
@@ -55,7 +55,7 @@
   "AMZN (day): 15-minute pattern found, but the risk is larger than the gain",
   "AEP (swing): price was already past last week's high when the setup confirmed",
   "AEP (day): no Strat pattern on the latest 15-minute candle",
-  "AMGN (swing): the setup already finished: price reached the get-out price",
+  "AMGN (swing): risk was larger than the gain (gain is 0.7 times the risk)",
   "AMGN (day): no Strat pattern on the latest 15-minute candle",
   "ADI (swing): swept the true open, but no 4-hour candle finished back across it",
   "ADI (day): 15-minute pattern found, but the risk is larger than the gain",
@@ -90,7 +90,7 @@
   "CCEP (day): 15-minute pattern found, but the risk is larger than the gain",
   "CMCSA (swing): swept the true open, but no 4-hour candle finished back across it",
   "CMCSA (day): 15-minute pattern found, but the risk is larger than the gain",
-  "CEG (swing): the setup already finished: price reached the get-out price",
+  "CEG (swing): swept the true open, but no 4-hour candle finished back across it",
   "CEG (day): the market is closed, and a 15-minute pattern does not carry over to the next day",
   "CPRT (swing): swept the true open, but no 4-hour candle finished back across it",
   "CPRT (day): the market is closed, and a 15-minute pattern does not carry over to the next day",
@@ -208,7 +208,7 @@
   "TSLA (day): 15-minute pattern found, but the risk is larger than the gain",
   "TXN (swing): swept the true open, but no 4-hour candle finished back across it",
   "TXN (day): 15-minute pattern found, but the risk is larger than the gain",
-  "TRI (swing): swept the true open, but no 4-hour candle finished back across it",
+  "TRI (swing): too late: price has moved, so the risk is now larger than the gain",
   "TRI (day): 15-minute pattern found, but the risk is larger than the gain",
   "VRTX (swing): risk was larger than the gain (gain is 0.4 times the risk)",
   "VRTX (day): no Strat pattern on the latest 15-minute candle",
@@ -256,7 +256,7 @@
      "o": 256.57,
      "h": 259.93,
      "l": 256.02,
-     "c": 256.07,
+     "c": 256.08,
      "s": 3,
      "mk": "",
      "pat": false
@@ -905,7 +905,7 @@
     },
     {
      "t": "Thu Dec 24 10:45",
-     "o": 268.45,
+     "o": 268.46,
      "h": 268.51,
      "l": 268.18,
      "c": 268.47,
