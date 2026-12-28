@@ -1,5 +1,4 @@
-"""Test only: 4-hour direction from the candle's close against its open. Nothing is published."""
-import json, os, tempfile
+"""Test only: 4-hour direction from the candle's close against its open. Compares past day trades per stock. Nothing is published."""
 import pandas as pd
 import helper
 import rules
@@ -14,17 +13,22 @@ def dt_new(h4):
         ways.append(w)
     return pd.Series(ways, index=pd.DatetimeIndex(times), dtype=int)
 
-def run_with(fn):
-    rules.direction_track = fn
-    d = tempfile.mkdtemp()
-    helper.run(d)
-    return json.load(open(os.path.join(d, "results.json")))
-
-old = run_with(orig_dt)
-new = run_with(dt_new)
-def keyed(r): return {(p["sym"], p["dir"], p["entry"], p["target"], p["exit"]) for p in r["swing"] + r["day"]}
-o, n = keyed(old), keyed(new)
-lines = [f"Now: {len(old['swing'])} swing, {len(old['day'])} day", f"New: {len(new['swing'])} swing, {len(new['day'])} day",
-         f"Removed: {len(o - n)}", *[f"  - {x}" for x in sorted(o - n)],
-         f"Added: {len(n - o)}", *[f"  + {x}" for x in sorted(n - o)]]
-print("\n".join(lines))
+now = pd.Timestamp.now(tz=rules.NY).as_unit("ns")
+tot_old = tot_new = 0
+changed = []
+for sym in helper.UNIVERSE:
+    try:
+        m15 = helper.pull(sym, "15m", "60d")
+    except Exception:
+        continue
+    rules.direction_track = orig_dt
+    po, lo, _, _ = rules.day_trades(m15, now)
+    rules.direction_track = dt_new
+    pn, ln, _, _ = rules.day_trades(m15, now)
+    tot_old += len(po); tot_new += len(pn)
+    if len(po) != len(pn) or (lo is None) != (ln is None):
+        changed.append(f"{sym}: past {len(po)} -> {len(pn)}; live {'yes' if lo else 'no'} -> {'yes' if ln else 'no'}")
+rules.direction_track = orig_dt
+print(f"Past day trades (60 days, all stocks): {tot_old} now, {tot_new} with the change")
+print(f"Stocks whose day trades change: {len(changed)}")
+print("\n".join(changed))
