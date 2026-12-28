@@ -1,6 +1,6 @@
 {
- "updated": "Dec 28, 2026 at 11:37 AM New York time",
- "updated_ms": 1798475875270,
+ "updated": "Dec 28, 2026 at 12:04 PM New York time",
+ "updated_ms": 1798477467796,
  "swing": [],
  "day": [],
  "skipped": [
@@ -203,22 +203,12 @@
   "IWM (day): no Strat pattern on the latest 15-minute candle"
  ],
  "iwm": {
-  "last": 266.79,
+  "last": 267.12,
   "reason_swing": "no big enough sweep of the true open",
   "reason_day": "no Strat pattern on the latest 15-minute candle",
   "chart": {
    "true_open": 267.24,
    "h4": [
-    {
-     "t": "Wed Dec 16 04:00",
-     "o": 257.7,
-     "h": 258.05,
-     "l": 256.84,
-     "c": 257.76,
-     "s": 1,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Wed Dec 16 08:00",
      "o": 257.78,
@@ -503,34 +493,24 @@
      "t": "Mon Dec 28 08:00",
      "o": 266.9,
      "h": 268.25,
-     "l": 266.73,
-     "c": 266.79,
+     "l": 266.6,
+     "c": 267.14,
      "s": 2,
      "mk": "sweep up",
+     "pat": false
+    },
+    {
+     "t": "Mon Dec 28 12:00",
+     "o": 267.12,
+     "h": 267.18,
+     "l": 267.03,
+     "c": 267.12,
+     "s": 1,
+     "mk": "",
      "pat": false
     }
    ],
    "m15": [
-    {
-     "t": "Thu Dec 24 09:00",
-     "o": 267.62,
-     "h": 267.7,
-     "l": 267.57,
-     "c": 267.7,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Thu Dec 24 09:30",
-     "o": 267.55,
-     "h": 268.35,
-     "l": 266.73,
-     "c": 268.3,
-     "s": 3,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Thu Dec 24 09:45",
      "o": 268.32,
@@ -1096,7 +1076,7 @@
      "o": 266.95,
      "h": 267.26,
      "l": 266.83,
-     "c": 266.89,
+     "c": 266.87,
      "s": -2,
      "mk": "",
      "pat": false
@@ -1105,9 +1085,29 @@
      "t": "Mon Dec 28 11:30",
      "o": 266.89,
      "h": 267.03,
-     "l": 266.76,
-     "c": 266.79,
+     "l": 266.64,
+     "c": 266.67,
      "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Mon Dec 28 11:45",
+     "o": 266.67,
+     "h": 267.16,
+     "l": 266.6,
+     "c": 267.14,
+     "s": 3,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Mon Dec 28 12:00",
+     "o": 267.12,
+     "h": 267.18,
+     "l": 267.03,
+     "c": 267.12,
+     "s": 2,
      "mk": "",
      "pat": false
     }
@@ -1149,72 +1149,72 @@
    "sym": "AAPL",
    "dir": -1,
    "strike": 344,
-   "entry": 343.71,
+   "entry": 344.12,
    "target": 342.71,
-   "exit": 344.08,
+   "exit": 344.33,
+   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
+  },
+  {
+   "sym": "ABNB",
+   "dir": -1,
+   "strike": 182,
+   "entry": 181.83,
+   "target": 180.33,
+   "exit": 181.99,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
    "sym": "ADBE",
-   "dir": 1,
-   "strike": 208,
-   "entry": 208.02,
-   "target": 208.76,
-   "exit": 207.64,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
-  },
-  {
-   "sym": "ADI",
    "dir": -1,
-   "strike": 358,
-   "entry": 357.63,
-   "target": 353.52,
-   "exit": 358.71,
+   "strike": 208,
+   "entry": 207.55,
+   "target": 206.25,
+   "exit": 208.1,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
    "sym": "ADP",
-   "dir": 1,
+   "dir": -1,
    "strike": 320,
-   "entry": 320.12,
-   "target": 321.15,
-   "exit": 319.91,
+   "entry": 319.67,
+   "target": 318.14,
+   "exit": 320.06,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
    "sym": "ADSK",
-   "dir": -1,
-   "strike": 217,
-   "entry": 217.22,
-   "target": 215.5,
-   "exit": 217.42,
+   "dir": 1,
+   "strike": 218,
+   "entry": 217.84,
+   "target": 219.26,
+   "exit": 217.56,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
    "sym": "AEP",
    "dir": 1,
    "strike": 127,
-   "entry": 127.19,
+   "entry": 127.21,
    "target": 127.94,
-   "exit": 127.1,
+   "exit": 127.15,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
    "sym": "ALAB",
    "dir": 1,
    "strike": 204,
-   "entry": 204.15,
+   "entry": 204.32,
    "target": 208.19,
-   "exit": 202.54,
+   "exit": 203.53,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
    "sym": "AMAT",
-   "dir": -1,
-   "strike": 299,
-   "entry": 298.92,
-   "target": 289.2,
-   "exit": 300.85,
+   "dir": 1,
+   "strike": 301,
+   "entry": 301.15,
+   "target": 301.33,
+   "exit": 300.15,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   }
  ],
@@ -1222,23 +1222,16 @@
   {
    "sym": "KHC",
    "kind": "Day potential",
-   "dir": -1,
+   "dir": 1,
    "strike": 25,
    "est": 60
   },
   {
    "sym": "EXC",
    "kind": "Day potential",
-   "dir": 1,
+   "dir": -1,
    "strike": 44,
    "est": 61
-  },
-  {
-   "sym": "CMCSA",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 28,
-   "est": 75
   },
   {
    "sym": "KDP",
@@ -1257,7 +1250,7 @@
   {
    "sym": "CSX",
    "kind": "Day potential",
-   "dir": 1,
+   "dir": -1,
    "strike": 50,
    "est": 88
   },
