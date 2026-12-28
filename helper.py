@@ -85,7 +85,7 @@ def run(outdir):
     now = pd.Timestamp.now(tz=rules.NY).as_unit("ns")
     out = {"updated": now.strftime("%b %d, %Y at %I:%M %p") + " New York time",
            "updated_ms": int(now.timestamp() * 1000),
-           "swing": [], "day": [], "skipped": [], "iwm": None}
+           "swing": [], "day": [], "skipped": [], "iwm": None, "potential_swing": [], "potential_day": []}
     for sym in UNIVERSE:
         try:
             m15 = pull(sym, "15m", "60d")
@@ -101,6 +101,12 @@ def run(outdir):
             continue
         try:
             s, why, _ = rules.weekly_now(m15, daily, now)
+            if not s:
+                pot = rules.weekly_potential(m15, daily, now)
+                if pot:
+                    out["potential_swing"].append({"sym": sym, "dir": pot["dir"], "strike": int(round(pot["true_open"])),
+                                                   "entry": pot["true_open"], "target": pot["target"], "exit": pot["sweep"],
+                                                   "note": f"Swept the true open at {pot['sweep']:.2f}. Waiting for a 4-hour candle to close back across {pot['true_open']:.2f}."})
             if s:
                 out["swing"].append({"sym": sym, "dir": s.dir, "strike": int(round(float(s.entry))), "entry": round(float(s.entry), 2),
                                      "target": round(float(s.target), 2), "exit": round(float(s.exit), 2),
@@ -108,6 +114,12 @@ def run(outdir):
             else:
                 out["skipped"].append(f"{sym} (swing): {why}")
             past, live, reason, cand = rules.day_trades(m15, now)
+            if not live:
+                dp = rules.day_potential(m15, now)
+                if dp and ((dp["target"] - dp["entry"]) * dp["dir"]) > 0:
+                    out["potential_day"].append({"sym": sym, "dir": dp["dir"], "strike": int(round(dp["entry"])), "entry": dp["entry"],
+                                                 "target": dp["target"], "exit": dp["exit"],
+                                                 "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."})
             if live:
                 out["day"].append({"sym": sym, "dir": live.dir, "strike": int(round(float(live.entry))), "entry": round(float(live.entry), 2),
                                    "target": round(float(live.target), 2), "exit": round(float(live.exit), 2),
@@ -122,6 +134,8 @@ def run(outdir):
             out["skipped"].append(f"{sym}: could not run the rules ({e})")
     out["swing"].sort(key=lambda x: -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"])))
     out["day"].sort(key=lambda x: (x["grade"] != "Strong", -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"]))))
+    out["potential_swing"] = sorted(out["potential_swing"], key=lambda x: x["sym"])[:8]
+    out["potential_day"] = sorted(out["potential_day"], key=lambda x: x["sym"])[:8]
     out["swing"] = out["swing"][:5]
     out["day"] = out["day"][:5]
     with open(os.path.join(outdir, "results.json"), "w") as f:
