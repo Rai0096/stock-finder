@@ -73,6 +73,15 @@ footer{margin:26px 0 10px;color:var(--mute);font-size:14px;border-top:1px solid 
 </section>
 
 <section>
+<h2>Potentials: not confirmed yet</h2>
+<p class="mute">These are setups that are forming but have not confirmed. Every price here is an estimate and can change. Do not act on these until the setup confirms.</p>
+<h3>Swing potentials (AMD)</h3>
+<div id="pot-swing"></div>
+<h3>Day trade potentials (Strat)</h3>
+<div id="pot-day"></div>
+</section>
+
+<section>
 <h2>Checked and left out</h2>
 <p class="mute" id="count"></p>
 <details><summary>Show the details</summary><div id="skipped"></div></details>
@@ -157,6 +166,21 @@ ${p.gain > 0 ? `<li><b>Levels the rules would have used (stock price):</b> entry
 </div>`;
 }
 
+function potCard(p) {
+  const dir = p.dir === 1 ? "Call" : "Put";
+  const cls = p.dir === 1 ? "call" : "put";
+  return `<div class="card">
+<div><span class="pick">${esc(p.sym)}</span> <span class="${cls}">${dir}</span> · <b>Not confirmed yet</b></div>
+<div class="mute">You would buy a ${p.dir === 1 ? "call" : "put"} at the strike <b>$${p.strike}</b>, the nearest strike to the estimated entry. For learning only.</div>
+<div class="prices">
+<div><span>Estimated entry (stock price)</span><strong>${fmt(p.entry)}</strong></div>
+<div><span>Estimated target (stock price)</span><strong>${fmt(p.target)}</strong></div>
+<div><span>Estimated get out (stock price)</span><strong>${fmt(p.exit)}</strong></div>
+</div>
+<ul><li>${esc(p.note)}</li><li class="mute">These levels are estimates. The setup may never confirm, and prices can move before it does.</li></ul>
+</div>`;
+}
+
 async function load() {
   $("status").textContent = "Loading the newest results...";
   try {
@@ -177,6 +201,8 @@ async function load() {
     } else {
       $("iwm").innerHTML = `<p class="mute">IWM data isn't in the latest results yet.</p>`;
     }
+    $("pot-swing").innerHTML = d.potential_swing && d.potential_swing.length ? d.potential_swing.map(potCard).join("") : `<p class="mute">No swing potentials right now.</p>`;
+    $("pot-day").innerHTML = d.potential_day && d.potential_day.length ? d.potential_day.map(potCard).join("") : `<p class="mute">No day trade potentials right now.</p>`;
     $("count").textContent = `${d.day.length} day and ${d.swing.length} swing matches. ${d.skipped.length} stock checks were left out.`;
     $("skipped").textContent = d.skipped.join("\n");
     $("status").textContent = "Done. Press again any time to reload the newest results.";

@@ -284,3 +284,69 @@ def day_trades(m15, now):
 
 def tally(results):
     return sum(x > 0 for x in results), sum(x <= 0 for x in results)
+
+
+# ───── Potentials: setups that are forming but not confirmed yet. Levels are estimates. ─────
+
+def weekly_potential(m15, daily, now):
+    """A swing sweep of the true open that has not been confirmed yet. Returns a dict or None."""
+    facts, h4 = daily_facts(daily), four_hour(m15)
+    monday = week_key(pd.DatetimeIndex([now]))[0]
+    in_week = h4[week_key(h4.index) == monday]
+    if in_week.empty:
+        return None
+    true_open = float(in_week.open.iloc[0])
+    old = facts[facts.index < monday]
+    last_week = old[old.index >= monday - pd.Timedelta(days=7)]
+    if last_week.empty:
+        return None
+    hi, lo = float(last_week.high.max()), float(last_week.low.min())
+    extreme = {1: None, -1: None}
+    confirmed = {1: False, -1: False}
+    for t, c in in_week.iterrows():
+        f = before(facts, t.tz_localize(None).normalize())
+        if f is None or pd.isna(f.atr):
+            return None
+        finished = t + pd.Timedelta(hours=4) <= now
+        fresh = {1: False, -1: False}
+        for side in (1, -1):
+            far = c.low if side == 1 else c.high
+            if extreme[side] is None:
+                if (true_open - far) * side >= SWEEP * f.atr:
+                    extreme[side], fresh[side] = float(far), True
+            else:
+                extreme[side] = min(extreme[side], far) if side == 1 else max(extreme[side], far)
+            if extreme[side] is not None and not fresh[side] and finished and (c.close - true_open) * side > 0:
+                confirmed[side] = True
+    best = None
+    for side in (1, -1):
+        if extreme[side] is None or confirmed[side]:
+            continue
+        target = hi if side == 1 else lo
+        if (target - true_open) * side <= 0:
+            continue
+        depth = (true_open - extreme[side]) * side
+        if best is None or depth > best[1]:
+            best = (side, depth, target)
+    if best is None:
+        return None
+    side, _, target = best
+    return {"dir": side, "true_open": round(true_open, 2), "sweep": round(extreme[side], 2),
+            "target": round(target, 2)}
+
+
+def day_potential(m15, now):
+    """A 4-hour direction with no 15-minute Strat pattern yet. Levels are estimates from the latest candles."""
+    track = direction_track(four_hour(m15))
+    k = track.index.searchsorted(now, side="right") - 1
+    d = int(track.iloc[k]) if k >= 0 else 0
+    if d == 0:
+        return None
+    reg = m15[(m15.index.date == now.date()) & (m15.index <= now)]
+    if reg.empty:
+        return None
+    last = reg.iloc[-1]
+    entry = float(last.high) if d == 1 else float(last.low)
+    exit_ = float(last.low) if d == 1 else float(last.high)
+    target = float(reg.high.max()) if d == 1 else float(reg.low.min())
+    return {"dir": d, "entry": round(entry, 2), "target": round(target, 2), "exit": round(exit_, 2)}
