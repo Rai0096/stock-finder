@@ -86,6 +86,7 @@ def run(outdir):
     out = {"updated": now.strftime("%b %d, %Y at %I:%M %p") + " New York time",
            "updated_ms": int(now.timestamp() * 1000),
            "swing": [], "day": [], "skipped": [], "iwm": None, "potential_swing": [], "potential_day": []}
+    atr_by_sym = {}
     for sym in UNIVERSE:
         try:
             m15 = pull(sym, "15m", "60d")
@@ -95,6 +96,10 @@ def run(outdir):
             out["skipped"].append(f"{sym}: data failed to load ({e})")
             continue
         last = float(daily.close.iloc[-1])
+        try:
+            atr_by_sym[sym] = float(rules.daily_facts(daily).atr.iloc[-1])
+        except Exception:
+            pass
         vol = float(daily.volume.tail(20).mean())
         if last < 5 or vol < 1e6:
             out["skipped"].append(f"{sym}: under $5 or low volume, left out")
@@ -141,6 +146,17 @@ def run(outdir):
             out["skipped"].append(f"{sym}: could not run the rules ({e})")
     out["swing"].sort(key=lambda x: -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"])))
     out["day"].sort(key=lambda x: (x["grade"] != "Strong", -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"]))))
+    low = []
+    for kind, items in (("Swing pick", out["swing"]), ("Day pick", out["day"]),
+                        ("Swing potential", out["potential_swing"]), ("Day potential", out["potential_day"])):
+        for p in items:
+            atr = atr_by_sym.get(p["sym"])
+            if atr is None:
+                continue
+            est = round(0.9 * atr * 100)
+            if est <= 100:
+                low.append({"sym": p["sym"], "kind": kind, "dir": p["dir"], "strike": p["strike"], "est": est})
+    out["low_cost"] = sorted(low, key=lambda x: x["est"])
     out["potential_swing"] = sorted(out["potential_swing"], key=lambda x: x["sym"])[:8]
     out["potential_day"] = sorted(out["potential_day"], key=lambda x: x["sym"])[:8]
     out["swing"] = out["swing"][:5]

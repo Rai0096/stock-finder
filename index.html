@@ -82,6 +82,10 @@ footer{margin:26px 0 10px;color:var(--mute);font-size:14px;border-top:1px solid 
 </section>
 
 <section>
+<h2>Low-cost options under $100 (estimates)</h2>
+<p class="mute">For learning. Each cost is a rough estimate from the stock's daily price range, not a broker quote. The expiration is an estimate, about 1 to 2 weeks out. Check the real price with your broker before anything else.</p>
+<div id="lowcost"></div>
+
 <h2>Checked and left out</h2>
 <p class="mute" id="count"></p>
 <details><summary>Show the details</summary><div id="skipped"></div></details>
@@ -203,6 +207,15 @@ async function load() {
     }
     $("pot-swing").innerHTML = d.potential_swing && d.potential_swing.length ? d.potential_swing.map(potCard).join("") : `<p class="mute">No swing potentials right now.</p>`;
     $("pot-day").innerHTML = d.potential_day && d.potential_day.length ? d.potential_day.map(potCard).join("") : `<p class="mute">No day trade potentials right now.</p>`;
+    $("lowcost").innerHTML = d.low_cost && d.low_cost.length ? d.low_cost.map(p => `<div class="card">
+<div><span class="pick">${esc(p.sym)}</span> <span class="${p.dir === 1 ? "call" : "put"}">${p.dir === 1 ? "Call" : "Put"}</span> · ${esc(p.kind)}</div>
+<div class="prices">
+<div><span>Strike (estimate)</span><strong>$${p.strike}</strong></div>
+<div><span>Cost per contract (estimate)</span><strong>$${p.est}</strong></div>
+<div><span>Expiration (estimate)</span><strong>about 1 to 2 weeks</strong></div>
+</div>
+<ul><li class="mute">Estimate only, not a broker quote. Check the real price first.</li></ul>
+</div>`).join("") : `<p class="mute">No options under $100 right now.</p>`;
     $("count").textContent = `${d.day.length} day and ${d.swing.length} swing matches. ${d.skipped.length} stock checks were left out.`;
     $("skipped").textContent = d.skipped.join("\n");
     $("status").textContent = "Done. Press again any time to reload the newest results.";
