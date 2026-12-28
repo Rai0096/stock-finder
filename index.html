@@ -150,7 +150,7 @@ function patternBox(p) {
 <div><b>Pattern found on the 15-minute chart (orange circle):</b> ${esc(p.name)}, finished ${esc(p.time)}</div>
 <ul>
 <li><b>Why the rules skipped it:</b> ${p.gain > 0 ? `the target is ${fmt(p.gain)} away from the entry, but the get-out is ${fmt(p.risk)} away. The risk is ${esc(ratio)}.` : `the target is at the entry price, so there is no room to gain. The get-out is ${fmt(p.risk)} away.`} The rules only take a setup when the gain is at least as large as the risk.</li>
-<li><b>Levels the rules would have used (stock price):</b> entry ${fmt(p.entry)}, target ${fmt(p.target)}, get out ${fmt(p.exit)}.</li>
+${p.gain > 0 ? `<li><b>Levels the rules would have used (stock price):</b> entry ${fmt(p.entry)}, target ${fmt(p.target)}, get out ${fmt(p.exit)}.</li>` : `<li><b>No room to gain:</b> the target is the same as the entry price (${fmt(p.entry)}), so the rules skip it. The get-out would be ${fmt(p.exit)}.</li>`}
 <li><b>My recommendation, for learning:</b> do not enter this one. The gain is too small for the risk. Study the next pattern where the get-out is closer to the entry than the target is.</li>
 </ul>
 <p class="mute">Learning only. Not financial advice, and not an order. Check the chart on TradingView before any trade.</p>
