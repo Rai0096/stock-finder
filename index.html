@@ -92,6 +92,7 @@ function card(p, label, extra) {
   const tag = p.grade ? ` · ${esc(p.grade)}` : "";
   return `<div class="card">
 <div><span class="pick">${esc(p.sym)}</span> <span class="${cls}">${dir}</span>${tag}</div>
+<div class="mute">You would buy a ${p.dir === 1 ? "call" : "put"} at the strike <b>$${p.strike}</b>, the nearest strike to the entry price. For learning only.</div>
 <div class="prices">
 <div><span>Entry (stock price)</span><strong>${fmt(p.entry)}</strong></div>
 <div><span>Target (stock price)</span><strong>${fmt(p.target)}</strong></div>

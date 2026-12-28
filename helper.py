@@ -76,7 +76,7 @@ def iwm_chart(m15, cand=None):
         pat_ts = cand.when - rules.M15
         pat = {"name": cand.pattern, "dir": cand.dir, "entry": round(float(cand.entry), 2),
                "target": round(float(cand.target), 2), "exit": round(float(cand.exit), 2),
-               "gain": round(float(cand.gain), 2), "risk": round(float(cand.risk), 2),
+               "strike": int(round(float(cand.entry))), "gain": round(float(cand.gain), 2), "risk": round(float(cand.risk), 2),
                "time": cand.when.strftime("%a %b %d %H:%M")}
     return {"true_open": to, "h4": candles(h4, 30, cur, to), "m15": candles(m15, 60, cur, to, pat_ts), "pattern": pat}
 
@@ -101,14 +101,14 @@ def run(outdir):
         try:
             s, why, _ = rules.weekly_now(m15, daily, now)
             if s:
-                out["swing"].append({"sym": sym, "dir": s.dir, "entry": round(float(s.entry), 2),
+                out["swing"].append({"sym": sym, "dir": s.dir, "strike": int(round(float(s.entry))), "entry": round(float(s.entry), 2),
                                      "target": round(float(s.target), 2), "exit": round(float(s.exit), 2),
                                      "why": s.why})
             else:
                 out["skipped"].append(f"{sym} (swing): {why}")
             past, live, reason, cand = rules.day_trades(m15, now)
             if live:
-                out["day"].append({"sym": sym, "dir": live.dir, "entry": round(float(live.entry), 2),
+                out["day"].append({"sym": sym, "dir": live.dir, "strike": int(round(float(live.entry))), "entry": round(float(live.entry), 2),
                                    "target": round(float(live.target), 2), "exit": round(float(live.exit), 2),
                                    "why": live.why, "grade": live.grade})
             else:
