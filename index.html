@@ -83,7 +83,7 @@ footer{margin:26px 0 10px;color:var(--mute);font-size:14px;border-top:1px solid 
 
 <section>
 <h2>Low-cost options under $100 (estimates)</h2>
-<p class="mute">For learning. Each cost is a rough estimate from the stock's daily price range, not a broker quote. The expiration is an estimate, about 1 to 2 weeks out. Check the real price with your broker before anything else.</p>
+<p class="mute">For learning. Each cost is a rough estimate from the stock's daily price range, not a broker quote. The expiration is an estimate: the nearest Friday at least 7 days out, shown on each card. Check the real price with your broker before anything else.</p>
 <div id="lowcost"></div>
 
 <h2>Checked and left out</h2>
@@ -110,6 +110,8 @@ function card(p, label, extra) {
 <div><span>Entry (stock price)</span><strong>${fmt(p.entry)}</strong></div>
 <div><span>Target (stock price)</span><strong>${fmt(p.target)}</strong></div>
 <div><span>Get out (stock price)</span><strong>${fmt(p.exit)}</strong></div>
+<div><span>Cost per contract (estimate)</span><strong>$${p.est}</strong></div>
+<div><span>Expiration (estimate)</span><strong>${esc(p.exp)}</strong></div>
 </div>
 <ul><li>${esc(p.why)}</li><li class="mute">Risks: earnings or news can move the stock. Check the chart and the news first.</li></ul>
 </div>`;
@@ -180,6 +182,8 @@ function potCard(p) {
 <div><span>Estimated entry (stock price)</span><strong>${fmt(p.entry)}</strong></div>
 <div><span>Estimated target (stock price)</span><strong>${fmt(p.target)}</strong></div>
 <div><span>Estimated get out (stock price)</span><strong>${fmt(p.exit)}</strong></div>
+<div><span>Cost per contract (estimate)</span><strong>$${p.est}</strong></div>
+<div><span>Expiration (estimate)</span><strong>${esc(p.exp)}</strong></div>
 </div>
 <ul><li>${esc(p.note)}</li><li class="mute">These levels are estimates. The setup may never confirm, and prices can move before it does.</li></ul>
 </div>`;
@@ -212,7 +216,10 @@ async function load() {
 <div class="prices">
 <div><span>Strike (estimate)</span><strong>$${p.strike}</strong></div>
 <div><span>Cost per contract (estimate)</span><strong>$${p.est}</strong></div>
-<div><span>Expiration (estimate)</span><strong>about 1 to 2 weeks</strong></div>
+<div><span>Expiration (estimate)</span><strong>${esc(p.exp)}</strong></div>
+<div><span>Estimated entry (stock price)</span><strong>${fmt(p.entry)}</strong></div>
+<div><span>Estimated target (stock price)</span><strong>${fmt(p.target)}</strong></div>
+<div><span>Estimated get out (stock price)</span><strong>${fmt(p.exit)}</strong></div>
 </div>
 <ul><li class="mute">Estimate only, not a broker quote. Check the real price first.</li></ul>
 </div>`).join("") : `<p class="mute">No options under $100 right now.</p>`;

@@ -81,6 +81,15 @@ def iwm_chart(m15, cand=None):
     return {"true_open": to, "h4": candles(h4, 30, cur, to), "m15": candles(m15, 60, cur, to, pat_ts), "pattern": pat}
 
 
+def expiry_date():
+    """Nearest Friday that is at least 7 days after today (New York date)."""
+    from zoneinfo import ZoneInfo
+    today = dt.datetime.now(ZoneInfo("America/New_York")).date()
+    m = today + dt.timedelta(days=7)
+    f = m + dt.timedelta(days=(4 - m.weekday()) % 7)
+    return f.strftime("%a, %b ") + str(f.day) + f.strftime(", %Y")
+
+
 def run(outdir):
     now = pd.Timestamp.now(tz=rules.NY).as_unit("ns")
     out = {"updated": now.strftime("%b %d, %Y at %I:%M %p") + " New York time",
@@ -146,6 +155,7 @@ def run(outdir):
             out["skipped"].append(f"{sym}: could not run the rules ({e})")
     out["swing"].sort(key=lambda x: -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"])))
     out["day"].sort(key=lambda x: (x["grade"] != "Strong", -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"]))))
+    exp = expiry_date()
     low = []
     for kind, items in (("Swing pick", out["swing"]), ("Day pick", out["day"]),
                         ("Swing potential", out["potential_swing"]), ("Day potential", out["potential_day"])):
@@ -154,8 +164,11 @@ def run(outdir):
             if atr is None:
                 continue
             est = round(0.9 * atr * 100)
+            p["est"] = est
+            p["exp"] = exp
             if est <= 100:
-                low.append({"sym": p["sym"], "kind": kind, "dir": p["dir"], "strike": p["strike"], "est": est})
+                low.append({"sym": p["sym"], "kind": kind, "dir": p["dir"], "strike": p["strike"], "est": est,
+                            "entry": p["entry"], "target": p["target"], "exit": p["exit"], "exp": exp})
     out["low_cost"] = sorted(low, key=lambda x: x["est"])
     out["potential_swing"] = sorted(out["potential_swing"], key=lambda x: x["sym"])[:8]
     out["potential_day"] = sorted(out["potential_day"], key=lambda x: x["sym"])[:8]
