@@ -84,6 +84,7 @@ def iwm_chart(m15, cand=None):
 def run(outdir):
     now = pd.Timestamp.now(tz=rules.NY).as_unit("ns")
     out = {"updated": now.strftime("%b %d, %Y at %I:%M %p") + " New York time",
+           "updated_ms": int(now.timestamp() * 1000),
            "swing": [], "day": [], "skipped": [], "iwm": None}
     for sym in UNIVERSE:
         try:

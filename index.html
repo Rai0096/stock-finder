@@ -51,7 +51,7 @@ footer{margin:26px 0 10px;color:var(--mute);font-size:14px;border-top:1px solid 
 
 <div class="refresh">
 <button id="refresh" type="button">Refresh prices</button>
-<div class="stamp"><b id="stamp">Last refresh: loading...</b><br><span class="mute" id="status"></span></div>
+<div class="stamp"><b id="stamp">Last refresh: loading...</b><br><span class="mute" id="status"></span><div id="stale" style="display:none;margin-top:8px;padding:10px;border-radius:8px;background:#fdecea;color:#8a1c1c"><b>These results are more than 15 minutes old.</b> Ask Claude to refresh them before you use the picks.</div></div>
 </div>
 
 <section>
@@ -164,6 +164,7 @@ async function load() {
     if (!r.ok) throw new Error("HTTP " + r.status);
     const d = await r.json();
     $("stamp").textContent = "Last refresh: " + d.updated;
+    $("stale").style.display = (d.updated_ms && Date.now() - d.updated_ms > 15 * 60 * 1000) ? "block" : "none";
     $("day").innerHTML = d.day.length ? d.day.map(p => card(p)).join("") : `<p class="mute">No day trade matches right now.</p>`;
     $("swing").innerHTML = d.swing.length ? d.swing.map(p => card(p)).join("") : `<p class="mute">No swing matches right now.</p>`;
     if (d.iwm) {
