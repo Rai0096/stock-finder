@@ -187,14 +187,11 @@ def strat_number(c, p):
 
 
 def direction_track(h4):
-    """The 4-hour points the way its last finished 2 candle broke. Keyed by when each candle finished."""
-    way, times, ways = 0, [], []
-    rows = list(h4.itertuples())
-    for p, c in zip(rows, rows[1:]):
-        n = strat_number(c, p)
-        if abs(n) == 2:
-            way = 1 if n > 0 else -1
-        times.append(c.Index + pd.Timedelta(hours=4)); ways.append(way)
+    """The 4-hour direction: a close above its open is up (1), below is down (-1), equal keeps no direction (0). Keyed by when each candle finished."""
+    ways, times = [], []
+    for c in h4.itertuples():
+        ways.append(1 if c.close > c.open else -1 if c.close < c.open else 0)
+        times.append(c.Index + pd.Timedelta(hours=4))
     return pd.Series(ways, index=pd.DatetimeIndex(times), dtype=int)
 
 
