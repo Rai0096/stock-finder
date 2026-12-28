@@ -1,6 +1,6 @@
 {
- "updated": "Dec 28, 2026 at 11:26 AM New York time",
- "updated_ms": 1798475208974,
+ "updated": "Dec 28, 2026 at 11:28 AM New York time",
+ "updated_ms": 1798475331674,
  "swing": [],
  "day": [],
  "skipped": [
@@ -203,7 +203,7 @@
   "IWM (day): no Strat pattern on the latest 15-minute candle"
  ],
  "iwm": {
-  "last": 266.89,
+  "last": 266.93,
   "reason_swing": "no big enough sweep of the true open",
   "reason_day": "no Strat pattern on the latest 15-minute candle",
   "chart": {
@@ -504,7 +504,7 @@
      "o": 266.9,
      "h": 268.25,
      "l": 266.73,
-     "c": 266.89,
+     "c": 266.93,
      "s": 2,
      "mk": "sweep up",
      "pat": false
@@ -1105,8 +1105,8 @@
      "t": "Mon Dec 28 11:15",
      "o": 266.95,
      "h": 267.26,
-     "l": 266.85,
-     "c": 266.89,
+     "l": 266.83,
+     "c": 266.93,
      "s": -2,
      "mk": "",
      "pat": false
@@ -1151,7 +1151,7 @@
    "strike": 343,
    "entry": 343.36,
    "target": 342.71,
-   "exit": 343.72,
+   "exit": 343.76,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
@@ -1160,7 +1160,7 @@
    "strike": 208,
    "entry": 208.38,
    "target": 208.76,
-   "exit": 207.66,
+   "exit": 207.6,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
@@ -1185,7 +1185,7 @@
    "sym": "ADSK",
    "dir": -1,
    "strike": 217,
-   "entry": 217.18,
+   "entry": 217.15,
    "target": 215.5,
    "exit": 217.84,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
@@ -1196,7 +1196,7 @@
    "strike": 127,
    "entry": 127.27,
    "target": 127.94,
-   "exit": 127.16,
+   "exit": 127.09,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern."
   },
   {
@@ -1220,57 +1220,8 @@
  ],
  "low_cost": [
   {
-   "sym": "KHC",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 25,
-   "est": 60
-  },
-  {
-   "sym": "EXC",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 44,
-   "est": 61
-  },
-  {
-   "sym": "CMCSA",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 28,
-   "est": 75
-  },
-  {
-   "sym": "KDP",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 34,
-   "est": 75
-  },
-  {
-   "sym": "CPRT",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 34,
-   "est": 82
-  },
-  {
-   "sym": "MNST",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 44,
-   "est": 89
-  },
-  {
    "sym": "FAST",
    "kind": "Swing potential",
-   "dir": -1,
-   "strike": 53,
-   "est": 91
-  },
-  {
-   "sym": "FAST",
-   "kind": "Day potential",
    "dir": -1,
    "strike": 53,
    "est": 91
