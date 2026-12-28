@@ -1,6 +1,6 @@
 {
- "updated": "Dec 28, 2026 at 10:02 AM New York time",
- "updated_ms": 1798470179144,
+ "updated": "Dec 28, 2026 at 10:16 AM New York time",
+ "updated_ms": 1798470977935,
  "swing": [],
  "day": [],
  "skipped": [
@@ -183,7 +183,7 @@
   "WMT (swing): no big enough sweep of the true open",
   "WMT (day): no Strat pattern on the latest 15-minute candle",
   "WBD: under $5 or low volume, left out",
-  "WDC (swing): no big enough sweep of the true open",
+  "WDC (swing): swept the true open, but no 4-hour candle finished back across it",
   "WDC (day): no Strat pattern on the latest 15-minute candle",
   "WDAY (swing): no big enough sweep of the true open",
   "WDAY (day): no Strat pattern on the latest 15-minute candle",
@@ -203,7 +203,7 @@
   "IWM (day): no Strat pattern on the latest 15-minute candle"
  ],
  "iwm": {
-  "last": 267.35,
+  "last": 267.96,
   "reason_swing": "no big enough sweep of the true open",
   "reason_day": "no Strat pattern on the latest 15-minute candle",
   "chart": {
@@ -496,31 +496,21 @@
      "l": 266.4,
      "c": 266.88,
      "s": -2,
-     "mk": "sweep down",
+     "mk": "",
      "pat": false
     },
     {
      "t": "Mon Dec 28 08:00",
      "o": 266.9,
-     "h": 268.02,
+     "h": 268.1,
      "l": 266.73,
-     "c": 267.34,
+     "c": 267.96,
      "s": 2,
-     "mk": "",
+     "mk": "sweep up",
      "pat": false
     }
    ],
    "m15": [
-    {
-     "t": "Thu Dec 24 07:30",
-     "o": 267.59,
-     "h": 267.68,
-     "l": 267.59,
-     "c": 267.67,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Thu Dec 24 07:45",
      "o": 267.62,
@@ -633,7 +623,7 @@
     },
     {
      "t": "Thu Dec 24 10:45",
-     "o": 268.46,
+     "o": 268.45,
      "h": 268.51,
      "l": 268.18,
      "c": 268.47,
@@ -998,7 +988,7 @@
      "l": 266.4,
      "c": 266.54,
      "s": -2,
-     "mk": "sweep down",
+     "mk": "",
      "pat": false
     },
     {
@@ -1063,7 +1053,7 @@
     },
     {
      "t": "Mon Dec 28 08:45",
-     "o": 267.05,
+     "o": 267.06,
      "h": 267.07,
      "l": 266.83,
      "c": 267.0,
@@ -1104,10 +1094,20 @@
     {
      "t": "Mon Dec 28 10:00",
      "o": 267.47,
-     "h": 267.49,
-     "l": 267.14,
-     "c": 267.34,
-     "s": -2,
+     "h": 268.1,
+     "l": 267.12,
+     "c": 268.01,
+     "s": 3,
+     "mk": "sweep up",
+     "pat": false
+    },
+    {
+     "t": "Mon Dec 28 10:15",
+     "o": 268.0,
+     "h": 268.1,
+     "l": 267.93,
+     "c": 267.96,
+     "s": 1,
      "mk": "",
      "pat": false
     }
