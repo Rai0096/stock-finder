@@ -147,8 +147,7 @@ def run(outdir):
     out["swing"].sort(key=lambda x: -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"])))
     out["day"].sort(key=lambda x: (x["grade"] != "Strong", -abs(x["target"] - x["entry"]) / max(1e-9, abs(x["entry"] - x["exit"]))))
     low = []
-    for kind, items in (("Swing pick", out["swing"]), ("Day pick", out["day"]),
-                        ("Swing potential", out["potential_swing"]), ("Day potential", out["potential_day"])):
+    for kind, items in (("Swing pick", out["swing"]), ("Swing potential", out["potential_swing"])):
         for p in items:
             atr = atr_by_sym.get(p["sym"])
             if atr is None:
