@@ -1,5 +1,6 @@
 {
- "updated": "Dec 28, 2026 at 08:40 AM New York time",
+ "updated": "Dec 28, 2026 at 08:46 AM New York time",
+ "updated_ms": 1798465582952,
  "swing": [],
  "day": [],
  "skipped": [
@@ -67,7 +68,7 @@
   "CSX (day): no Strat pattern on the latest 15-minute candle",
   "DDOG (swing): no big enough sweep of the true open",
   "DDOG (day): 15-minute pattern found, but the risk is larger than the gain",
-  "FANG (swing): no prices yet this week",
+  "FANG (swing): no big enough sweep of the true open",
   "FANG (day): 15-minute pattern found, but the risk is larger than the gain",
   "DASH (swing): no big enough sweep of the true open",
   "DASH (day): no Strat pattern on the latest 15-minute candle",
@@ -153,7 +154,7 @@
   "RKLB (swing): no big enough sweep of the true open",
   "RKLB (day): 15-minute pattern found, but the risk is larger than the gain",
   "ROP: under $5 or low volume, left out",
-  "ROST (swing): no prices yet this week",
+  "ROST (swing): no big enough sweep of the true open",
   "ROST (day): 15-minute pattern found, but the risk is larger than the gain",
   "SNDK (swing): no big enough sweep of the true open",
   "SNDK (day): 15-minute pattern found, but the risk is larger than the gain",
@@ -501,25 +502,15 @@
     {
      "t": "Mon Dec 28 08:00",
      "o": 266.9,
-     "h": 267.02,
+     "h": 267.06,
      "l": 266.73,
-     "c": 266.99,
+     "c": 267.0,
      "s": 1,
      "mk": "",
      "pat": false
     }
    ],
    "m15": [
-    {
-     "t": "Thu Dec 24 06:15",
-     "o": 267.62,
-     "h": 267.62,
-     "l": 267.56,
-     "c": 267.56,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Thu Dec 24 06:30",
      "o": 267.56,
@@ -682,7 +673,7 @@
     },
     {
      "t": "Thu Dec 24 10:45",
-     "o": 268.46,
+     "o": 268.45,
      "h": 268.51,
      "l": 268.18,
      "c": 268.47,
@@ -1105,7 +1096,17 @@
      "o": 266.87,
      "h": 267.02,
      "l": 266.85,
-     "c": 266.99,
+     "c": 267.01,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Mon Dec 28 08:45",
+     "o": 267.06,
+     "h": 267.06,
+     "l": 266.98,
+     "c": 267.0,
      "s": 2,
      "mk": "",
      "pat": false
