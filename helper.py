@@ -104,6 +104,13 @@ def run(outdir):
             if not s:
                 pot = rules.weekly_potential(m15, daily, now)
                 if pot:
+                    # Keep a potential only if the gain is at least the risk, and price is within one day's range of the true open.
+                    gain = (pot["target"] - pot["true_open"]) * pot["dir"]
+                    risk = (pot["true_open"] - pot["sweep"]) * pot["dir"]
+                    atr = float(rules.daily_facts(daily).atr.iloc[-1])
+                    near = abs(last - pot["true_open"]) <= atr
+                    pot = pot if (gain >= risk and near) else None
+                if pot:
                     out["potential_swing"].append({"sym": sym, "dir": pot["dir"], "strike": int(round(pot["true_open"])),
                                                    "entry": pot["true_open"], "target": pot["target"], "exit": pot["sweep"],
                                                    "note": f"Swept the true open at {pot['sweep']:.2f}. Waiting for a 4-hour candle to close back across {pot['true_open']:.2f}."})
