@@ -1,0 +1,32 @@
+name: Potentials test (no publish)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: potential-test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy
+      - run: |
+          mkdir -p /tmp/out
+          python helper.py /tmp/out
+          python -c "
+          import json
+          d=json.load(open('/tmp/out/results.json'))
+          print('UPDATED', d['updated'])
+          print('SWING', len(d['swing']), 'DAY', len(d['day']))
+          print('POT_SWING', len(d['potential_swing']), 'POT_DAY', len(d['potential_day']))
+          for p in d['potential_swing']: print('PS', p['sym'], p['dir'], p['strike'], p['entry'], p['target'], p['exit'])
+          for p in d['potential_day']: print('PD', p['sym'], p['dir'], p['strike'], p['entry'], p['target'], p['exit'])
+          "
