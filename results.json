@@ -1,6 +1,6 @@
 {
- "updated": "Dec 28, 2026 at 10:16 PM New York time",
- "updated_ms": 1798514193194,
+ "updated": "Dec 29, 2026 at 06:20 AM New York time",
+ "updated_ms": 1798543215575,
  "swing": [
   {
    "sym": "FAST",
@@ -135,7 +135,7 @@
   "MPWR: under $5 or low volume, left out",
   "MNST (swing): swept the true open, but no 4-hour candle finished back across it",
   "MNST (day): no Strat pattern on the latest 15-minute candle",
-  "NBIS (swing): no big enough sweep of the true open",
+  "NBIS (swing): swept the true open, but no 4-hour candle finished back across it",
   "NBIS (day): no Strat pattern on the latest 15-minute candle",
   "NFLX (swing): swept the true open, but no 4-hour candle finished back across it",
   "NFLX (day): no Strat pattern on the latest 15-minute candle",
@@ -220,16 +220,6 @@
   "chart": {
    "true_open": 267.24,
    "h4": [
-    {
-     "t": "Wed Dec 16 12:00",
-     "o": 257.36,
-     "h": 259.41,
-     "l": 257.06,
-     "c": 258.52,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Wed Dec 16 16:00",
      "o": 258.49,
@@ -497,7 +487,7 @@
      "l": 266.6,
      "c": 267.14,
      "s": 2,
-     "mk": "sweep up",
+     "mk": "",
      "pat": false
     },
     {
@@ -519,109 +509,19 @@
      "s": 2,
      "mk": "",
      "pat": false
+    },
+    {
+     "t": "Tue Dec 29 04:00",
+     "o": 266.6,
+     "h": 266.61,
+     "l": 266.1,
+     "c": 266.11,
+     "s": -2,
+     "mk": "sweep down",
+     "pat": false
     }
    ],
    "m15": [
-    {
-     "t": "Mon Dec 28 04:45",
-     "o": 267.21,
-     "h": 267.27,
-     "l": 267.21,
-     "c": 267.22,
-     "s": 1,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 05:00",
-     "o": 267.23,
-     "h": 267.34,
-     "l": 267.22,
-     "c": 267.25,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 05:15",
-     "o": 267.24,
-     "h": 267.25,
-     "l": 267.18,
-     "c": 267.18,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 05:30",
-     "o": 267.08,
-     "h": 267.08,
-     "l": 266.92,
-     "c": 266.95,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 05:45",
-     "o": 267.04,
-     "h": 267.18,
-     "l": 267.04,
-     "c": 267.13,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 06:00",
-     "o": 267.12,
-     "h": 267.23,
-     "l": 267.02,
-     "c": 267.02,
-     "s": 3,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 06:15",
-     "o": 267.0,
-     "h": 267.0,
-     "l": 266.85,
-     "c": 266.89,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 06:30",
-     "o": 266.9,
-     "h": 266.91,
-     "l": 266.76,
-     "c": 266.77,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 06:45",
-     "o": 266.77,
-     "h": 266.8,
-     "l": 266.74,
-     "c": 266.74,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 07:00",
-     "o": 266.76,
-     "h": 266.79,
-     "l": 266.4,
-     "c": 266.54,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Mon Dec 28 07:15",
      "o": 266.51,
@@ -749,7 +649,7 @@
      "l": 267.8,
      "c": 267.81,
      "s": 2,
-     "mk": "sweep up",
+     "mk": "",
      "pat": false
     },
     {
@@ -1121,6 +1021,106 @@
      "s": 1,
      "mk": "",
      "pat": false
+    },
+    {
+     "t": "Tue Dec 29 04:00",
+     "o": 266.6,
+     "h": 266.61,
+     "l": 266.4,
+     "c": 266.5,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 04:15",
+     "o": 266.46,
+     "h": 266.57,
+     "l": 266.46,
+     "c": 266.57,
+     "s": 1,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 04:30",
+     "o": 266.54,
+     "h": 266.54,
+     "l": 266.49,
+     "c": 266.51,
+     "s": 1,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 04:45",
+     "o": 266.51,
+     "h": 266.51,
+     "l": 266.48,
+     "c": 266.48,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 05:00",
+     "o": 266.44,
+     "h": 266.45,
+     "l": 266.31,
+     "c": 266.31,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 05:15",
+     "o": 266.3,
+     "h": 266.35,
+     "l": 266.28,
+     "c": 266.35,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 05:30",
+     "o": 266.36,
+     "h": 266.36,
+     "l": 266.17,
+     "c": 266.19,
+     "s": 3,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 05:45",
+     "o": 266.35,
+     "h": 266.4,
+     "l": 266.35,
+     "c": 266.4,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 06:00",
+     "o": 266.36,
+     "h": 266.38,
+     "l": 266.14,
+     "c": 266.14,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 06:15",
+     "o": 266.11,
+     "h": 266.11,
+     "l": 266.1,
+     "c": 266.11,
+     "s": -2,
+     "mk": "sweep down",
+     "pat": false
     }
    ],
    "pattern": {
@@ -1154,8 +1154,8 @@
    "strike": 393,
    "entry": 392.65,
    "target": 378.66,
-   "exit": 404.99,
-   "note": "Swept the true open at 404.99. Waiting for a 4-hour candle to close back across 392.65.",
+   "exit": 405.99,
+   "note": "Swept the true open at 405.99. Waiting for a 4-hour candle to close back across 392.65.",
    "est": 1526,
    "exp": "Fri, Jan 8, 2027"
   },
@@ -1168,17 +1168,6 @@
    "exit": 424.57,
    "note": "Swept the true open at 424.57. Waiting for a 4-hour candle to close back across 436.57.",
    "est": 1922,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "NVDA",
-   "dir": -1,
-   "strike": 138,
-   "entry": 138.18,
-   "target": 133.61,
-   "exit": 142.29,
-   "note": "Swept the true open at 142.29. Waiting for a 4-hour candle to close back across 138.18.",
-   "est": 586,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1219,76 +1208,32 @@
   {
    "sym": "AAPL",
    "dir": -1,
-   "strike": 344,
-   "entry": 343.5,
-   "target": 342.71,
-   "exit": 343.6,
+   "strike": 343,
+   "entry": 343.3,
+   "target": 343.1,
+   "exit": 343.3,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 570,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ABNB",
-   "dir": 1,
-   "strike": 182,
-   "entry": 182.44,
-   "target": 184.75,
-   "exit": 182.37,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 432,
    "exp": "Fri, Jan 8, 2027"
   },
   {
    "sym": "ADBE",
    "dir": -1,
    "strike": 207,
-   "entry": 207.15,
-   "target": 206.25,
-   "exit": 207.15,
+   "entry": 206.66,
+   "target": 206.26,
+   "exit": 206.66,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 632,
    "exp": "Fri, Jan 8, 2027"
   },
   {
-   "sym": "ADI",
-   "dir": -1,
-   "strike": 359,
-   "entry": 359.36,
-   "target": 353.52,
-   "exit": 359.36,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1217,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADP",
-   "dir": -1,
-   "strike": 319,
-   "entry": 319.2,
-   "target": 317.5,
-   "exit": 319.2,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 575,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "AEP",
-   "dir": 1,
-   "strike": 127,
-   "entry": 126.96,
-   "target": 127.94,
-   "exit": 126.96,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 204,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
    "sym": "ALAB",
    "dir": 1,
-   "strike": 209,
-   "entry": 208.97,
-   "target": 210.37,
-   "exit": 208.97,
+   "strike": 207,
+   "entry": 206.6,
+   "target": 209.09,
+   "exit": 206.6,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 1484,
    "exp": "Fri, Jan 8, 2027"
@@ -1296,71 +1241,60 @@
   {
    "sym": "AMAT",
    "dir": 1,
-   "strike": 305,
-   "entry": 305.0,
-   "target": 306.3,
-   "exit": 304.18,
+   "strike": 301,
+   "entry": 301.01,
+   "target": 305.67,
+   "exit": 301.0,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 1541,
+   "exp": "Fri, Jan 8, 2027"
+  },
+  {
+   "sym": "AMD",
+   "dir": 1,
+   "strike": 480,
+   "entry": 479.57,
+   "target": 487.63,
+   "exit": 478.54,
+   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
+   "est": 2585,
+   "exp": "Fri, Jan 8, 2027"
+  },
+  {
+   "sym": "AMZN",
+   "dir": 1,
+   "strike": 272,
+   "entry": 272.42,
+   "target": 273.51,
+   "exit": 272.4,
+   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
+   "est": 547,
+   "exp": "Fri, Jan 8, 2027"
+  },
+  {
+   "sym": "ANT",
+   "dir": 1,
+   "strike": 155,
+   "entry": 155.01,
+   "target": 156.2,
+   "exit": 154.76,
+   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
+   "est": 1020,
+   "exp": "Fri, Jan 8, 2027"
+  },
+  {
+   "sym": "APP",
+   "dir": -1,
+   "strike": 499,
+   "entry": 499.0,
+   "target": 498.63,
+   "exit": 499.01,
+   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
+   "est": 2091,
    "exp": "Fri, Jan 8, 2027"
   }
  ],
  "low_cost": [
-  {
-   "sym": "KHC",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 25,
-   "est": 60,
-   "entry": 24.61,
-   "target": 24.81,
-   "exit": 24.61,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "EXC",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 44,
-   "est": 61,
-   "entry": 44.04,
-   "target": 44.01,
-   "exit": 44.04,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "KDP",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 33,
-   "est": 75,
-   "entry": 33.36,
-   "target": 33.81,
-   "exit": 33.36,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "CMCSA",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 27,
-   "est": 76,
-   "entry": 27.42,
-   "target": 27.32,
-   "exit": 27.42,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "MNST",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 44,
-   "est": 89,
-   "entry": 44.36,
-   "target": 45.35,
-   "exit": 44.36,
-   "exp": "Fri, Jan 8, 2027"
-  },
   {
    "sym": "FAST",
    "kind": "Swing pick",
