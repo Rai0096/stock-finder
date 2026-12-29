@@ -1,6 +1,6 @@
 {
- "updated": "Dec 29, 2026 at 06:20 AM New York time",
- "updated_ms": 1798543215575,
+ "updated": "Dec 29, 2026 at 09:00 AM New York time",
+ "updated_ms": 1798552833083,
  "swing": [
   {
    "sym": "FAST",
@@ -50,7 +50,7 @@
   "ADSK (day): no Strat pattern on the latest 15-minute candle",
   "ADP (swing): no big enough sweep of the true open",
   "ADP (day): no Strat pattern on the latest 15-minute candle",
-  "AXON (swing): swept the true open, but no 4-hour candle finished back across it",
+  "AXON (swing): risk was larger than the gain (gain is 0.8 times the risk)",
   "AXON (day): no Strat pattern on the latest 15-minute candle",
   "BKR (swing): no big enough sweep of the true open",
   "BKR (day): no Strat pattern on the latest 15-minute candle",
@@ -90,7 +90,7 @@
   "FAST (day): no Strat pattern on the latest 15-minute candle",
   "FER (swing): no big enough sweep of the true open",
   "FER (day): no Strat pattern on the latest 15-minute candle",
-  "FTNT (swing): no big enough sweep of the true open",
+  "FTNT (swing): swept the true open, but no 4-hour candle finished back across it",
   "FTNT (day): no Strat pattern on the latest 15-minute candle",
   "GEHC (swing): swept the true open, but no 4-hour candle finished back across it",
   "GEHC (day): no Strat pattern on the latest 15-minute candle",
@@ -220,16 +220,6 @@
   "chart": {
    "true_open": 267.24,
    "h4": [
-    {
-     "t": "Wed Dec 16 16:00",
-     "o": 258.49,
-     "h": 259.05,
-     "l": 252.49,
-     "c": 258.79,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Thu Dec 17 04:00",
      "o": 259.74,
@@ -513,125 +503,25 @@
     {
      "t": "Tue Dec 29 04:00",
      "o": 266.6,
-     "h": 266.61,
-     "l": 266.1,
-     "c": 266.11,
+     "h": 266.7,
+     "l": 266.0,
+     "c": 266.59,
      "s": -2,
      "mk": "sweep down",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 08:00",
+     "o": 266.69,
+     "h": 266.9,
+     "l": 266.69,
+     "c": 266.83,
+     "s": 2,
+     "mk": "",
      "pat": false
     }
    ],
    "m15": [
-    {
-     "t": "Mon Dec 28 07:15",
-     "o": 266.51,
-     "h": 266.65,
-     "l": 266.49,
-     "c": 266.62,
-     "s": 1,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 07:30",
-     "o": 266.64,
-     "h": 266.69,
-     "l": 266.59,
-     "c": 266.63,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 07:45",
-     "o": 266.64,
-     "h": 266.97,
-     "l": 266.64,
-     "c": 266.88,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 08:00",
-     "o": 266.9,
-     "h": 266.9,
-     "l": 266.73,
-     "c": 266.88,
-     "s": 1,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 08:15",
-     "o": 266.86,
-     "h": 266.9,
-     "l": 266.79,
-     "c": 266.87,
-     "s": 1,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 08:30",
-     "o": 266.87,
-     "h": 267.02,
-     "l": 266.83,
-     "c": 267.01,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 08:45",
-     "o": 267.06,
-     "h": 267.07,
-     "l": 266.83,
-     "c": 267.0,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 09:00",
-     "o": 267.03,
-     "h": 267.19,
-     "l": 267.0,
-     "c": 267.19,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 09:30",
-     "o": 267.23,
-     "h": 268.02,
-     "l": 267.2,
-     "c": 267.47,
-     "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 09:45",
-     "o": 267.48,
-     "h": 267.79,
-     "l": 267.3,
-     "c": 267.46,
-     "s": 1,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Mon Dec 28 10:00",
-     "o": 267.47,
-     "h": 268.1,
-     "l": 267.12,
-     "c": 268.01,
-     "s": 3,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Mon Dec 28 10:15",
      "o": 268.0,
@@ -1114,12 +1004,122 @@
     },
     {
      "t": "Tue Dec 29 06:15",
-     "o": 266.11,
-     "h": 266.11,
+     "o": 266.12,
+     "h": 266.16,
      "l": 266.1,
-     "c": 266.11,
+     "c": 266.16,
      "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 06:30",
+     "o": 266.22,
+     "h": 266.23,
+     "l": 266.22,
+     "c": 266.23,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 06:45",
+     "o": 266.12,
+     "h": 266.12,
+     "l": 266.02,
+     "c": 266.07,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 07:00",
+     "o": 266.12,
+     "h": 266.14,
+     "l": 266.0,
+     "c": 266.11,
+     "s": 3,
      "mk": "sweep down",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 07:15",
+     "o": 266.14,
+     "h": 266.52,
+     "l": 266.11,
+     "c": 266.51,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 07:30",
+     "o": 266.51,
+     "h": 266.61,
+     "l": 266.48,
+     "c": 266.56,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 07:45",
+     "o": 266.63,
+     "h": 266.7,
+     "l": 266.59,
+     "c": 266.59,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 08:00",
+     "o": 266.69,
+     "h": 266.86,
+     "l": 266.69,
+     "c": 266.77,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 08:15",
+     "o": 266.77,
+     "h": 266.84,
+     "l": 266.73,
+     "c": 266.82,
+     "s": 1,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 08:30",
+     "o": 266.75,
+     "h": 266.75,
+     "l": 266.69,
+     "c": 266.71,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 08:45",
+     "o": 266.69,
+     "h": 266.9,
+     "l": 266.69,
+     "c": 266.89,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 09:00",
+     "o": 266.83,
+     "h": 266.83,
+     "l": 266.83,
+     "c": 266.83,
+     "s": 1,
+     "mk": "",
      "pat": false
     }
    ],
@@ -1160,14 +1160,14 @@
    "exp": "Fri, Jan 8, 2027"
   },
   {
-   "sym": "AXON",
-   "dir": 1,
-   "strike": 437,
-   "entry": 436.57,
-   "target": 458.67,
-   "exit": 424.57,
-   "note": "Swept the true open at 424.57. Waiting for a 4-hour candle to close back across 436.57.",
-   "est": 1922,
+   "sym": "FTNT",
+   "dir": -1,
+   "strike": 201,
+   "entry": 201.0,
+   "target": 189.57,
+   "exit": 205.5,
+   "note": "Swept the true open at 205.50. Waiting for a 4-hour candle to close back across 201.00.",
+   "est": 809,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1207,94 +1207,116 @@
  "potential_day": [
   {
    "sym": "AAPL",
-   "dir": -1,
-   "strike": 343,
-   "entry": 343.3,
-   "target": 343.1,
-   "exit": 343.3,
+   "dir": 1,
+   "strike": 344,
+   "entry": 344.26,
+   "target": 344.33,
+   "exit": 344.26,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 570,
    "exp": "Fri, Jan 8, 2027"
   },
   {
-   "sym": "ADBE",
+   "sym": "ADI",
    "dir": -1,
-   "strike": 207,
-   "entry": 206.66,
-   "target": 206.26,
-   "exit": 206.66,
+   "strike": 358,
+   "entry": 358.41,
+   "target": 358.26,
+   "exit": 358.41,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 632,
+   "est": 1217,
    "exp": "Fri, Jan 8, 2027"
   },
   {
    "sym": "ALAB",
-   "dir": 1,
-   "strike": 207,
-   "entry": 206.6,
-   "target": 209.09,
-   "exit": 206.6,
+   "dir": -1,
+   "strike": 205,
+   "entry": 205.26,
+   "target": 204.52,
+   "exit": 205.76,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 1484,
    "exp": "Fri, Jan 8, 2027"
   },
   {
-   "sym": "AMAT",
-   "dir": 1,
-   "strike": 301,
-   "entry": 301.01,
-   "target": 305.67,
-   "exit": 301.0,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1541,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
    "sym": "AMD",
-   "dir": 1,
-   "strike": 480,
-   "entry": 479.57,
-   "target": 487.63,
-   "exit": 478.54,
+   "dir": -1,
+   "strike": 478,
+   "entry": 477.51,
+   "target": 476.52,
+   "exit": 479.19,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 2585,
    "exp": "Fri, Jan 8, 2027"
   },
   {
    "sym": "AMZN",
-   "dir": 1,
-   "strike": 272,
-   "entry": 272.42,
-   "target": 273.51,
-   "exit": 272.4,
+   "dir": -1,
+   "strike": 273,
+   "entry": 273.25,
+   "target": 272.4,
+   "exit": 273.49,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 547,
    "exp": "Fri, Jan 8, 2027"
   },
   {
    "sym": "ANT",
-   "dir": 1,
-   "strike": 155,
-   "entry": 155.01,
-   "target": 156.2,
-   "exit": 154.76,
+   "dir": -1,
+   "strike": 156,
+   "entry": 155.61,
+   "target": 154.46,
+   "exit": 155.95,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 1020,
    "exp": "Fri, Jan 8, 2027"
   },
   {
-   "sym": "APP",
+   "sym": "ARM",
    "dir": -1,
-   "strike": 499,
-   "entry": 499.0,
-   "target": 498.63,
-   "exit": 499.01,
+   "strike": 185,
+   "entry": 184.66,
+   "target": 184.26,
+   "exit": 185.11,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 2091,
+   "est": 970,
+   "exp": "Fri, Jan 8, 2027"
+  },
+  {
+   "sym": "ASML",
+   "dir": -1,
+   "strike": 1387,
+   "entry": 1386.53,
+   "target": 1385.49,
+   "exit": 1388.78,
+   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
+   "est": 4861,
    "exp": "Fri, Jan 8, 2027"
   }
  ],
  "low_cost": [
+  {
+   "sym": "KHC",
+   "kind": "Day potential",
+   "dir": -1,
+   "strike": 25,
+   "est": 60,
+   "entry": 24.67,
+   "target": 24.55,
+   "exit": 24.67,
+   "exp": "Fri, Jan 8, 2027"
+  },
+  {
+   "sym": "CMCSA",
+   "kind": "Day potential",
+   "dir": -1,
+   "strike": 28,
+   "est": 76,
+   "entry": 27.59,
+   "target": 27.5,
+   "exit": 27.59,
+   "exp": "Fri, Jan 8, 2027"
+  },
   {
    "sym": "FAST",
    "kind": "Swing pick",
