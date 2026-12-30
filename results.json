@@ -1,6 +1,6 @@
 {
- "updated": "Dec 30, 2026 at 05:19 PM New York time",
- "updated_ms": 1798669158746,
+ "updated": "Dec 30, 2026 at 05:25 PM New York time",
+ "updated_ms": 1798669505339,
  "swing": [
   {
    "sym": "ADSK",
@@ -17,7 +17,7 @@
    "sym": "MSTR",
    "dir": -1,
    "strike": 64,
-   "entry": 64.47,
+   "entry": 64.38,
    "target": 57.11,
    "exit": 65.61,
    "why": "The sweep was above the true open (stock price $62.88), then a 4-hour candle finished back below it.",
@@ -554,7 +554,7 @@
      "o": 262.44,
      "h": 266.6,
      "l": 252.49,
-     "c": 262.61,
+     "c": 262.52,
      "s": 3,
      "mk": "sweep down",
      "pat": false
@@ -1156,7 +1156,7 @@
      "o": 262.45,
      "h": 262.61,
      "l": 262.45,
-     "c": 262.61,
+     "c": 262.52,
      "s": 1,
      "mk": "",
      "pat": false
@@ -1270,7 +1270,7 @@
    "sym": "AAPL",
    "dir": -1,
    "strike": 340,
-   "entry": 339.99,
+   "entry": 339.95,
    "target": 338.12,
    "exit": 339.99,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
@@ -1338,7 +1338,7 @@
    "strike": 125,
    "entry": 124.86,
    "target": 124.57,
-   "exit": 124.86,
+   "exit": 126.34,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 186,
    "exp": "Fri, Jan 8, 2027"
@@ -1346,10 +1346,10 @@
   {
    "sym": "ALAB",
    "dir": -1,
-   "strike": 194,
-   "entry": 194.5,
+   "strike": 195,
+   "entry": 195.23,
    "target": 193.12,
-   "exit": 194.72,
+   "exit": 195.51,
    "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
    "est": 1467,
    "exp": "Fri, Jan 8, 2027"
