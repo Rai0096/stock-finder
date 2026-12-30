@@ -1,23 +1,23 @@
 {
- "updated": "Dec 29, 2026 at 07:19 PM New York time",
- "updated_ms": 1798589944989,
+ "updated": "Dec 30, 2026 at 01:54 AM New York time",
+ "updated_ms": 1798613641725,
  "swing": [
   {
-   "sym": "MSTR",
-   "dir": -1,
-   "strike": 63,
-   "entry": 62.66,
-   "target": 57.11,
-   "exit": 65.61,
-   "why": "The sweep was above the true open (stock price $62.88), then a 4-hour candle finished back below it.",
-   "est": 400,
+   "sym": "ADSK",
+   "dir": 1,
+   "strike": 216,
+   "entry": 216.0,
+   "target": 226.06,
+   "exit": 215.18,
+   "why": "The sweep was below the true open (stock price $219.80), then a 4-hour candle finished back above it.",
+   "est": 622,
    "exp": "Fri, Jan 8, 2027"
   },
   {
    "sym": "FAST",
    "dir": -1,
-   "strike": 52,
-   "entry": 52.4,
+   "strike": 53,
+   "entry": 52.55,
    "target": 50.85,
    "exit": 53.32,
    "why": "The sweep was above the true open (stock price $52.67), then a 4-hour candle finished back below it.",
@@ -25,14 +25,14 @@
    "exp": "Fri, Jan 8, 2027"
   },
   {
-   "sym": "ADSK",
-   "dir": 1,
-   "strike": 220,
-   "entry": 220.18,
-   "target": 226.06,
-   "exit": 215.18,
-   "why": "The sweep was below the true open (stock price $219.80), then a 4-hour candle finished back above it.",
-   "est": 622,
+   "sym": "MSTR",
+   "dir": -1,
+   "strike": 63,
+   "entry": 62.94,
+   "target": 57.11,
+   "exit": 65.61,
+   "why": "The sweep was above the true open (stock price $62.88), then a 4-hour candle finished back below it.",
+   "est": 400,
    "exp": "Fri, Jan 8, 2027"
   }
  ],
@@ -502,7 +502,7 @@
     },
     {
      "t": "Tue Dec 29 04:00",
-     "o": 266.6,
+     "o": 266.61,
      "h": 266.7,
      "l": 266.0,
      "c": 266.59,
@@ -533,45 +533,15 @@
     {
      "t": "Tue Dec 29 16:00",
      "o": 266.58,
-     "h": 266.67,
+     "h": 266.71,
      "l": 266.31,
-     "c": 266.63,
+     "c": 266.69,
      "s": 1,
      "mk": "",
      "pat": false
     }
    ],
    "m15": [
-    {
-     "t": "Mon Dec 28 18:45",
-     "o": 267.26,
-     "h": 267.26,
-     "l": 267.18,
-     "c": 267.2,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Tue Dec 29 04:00",
-     "o": 266.6,
-     "h": 266.61,
-     "l": 266.4,
-     "c": 266.5,
-     "s": -2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Tue Dec 29 04:15",
-     "o": 266.46,
-     "h": 266.57,
-     "l": 266.46,
-     "c": 266.57,
-     "s": 1,
-     "mk": "",
-     "pat": false
-    },
     {
      "t": "Tue Dec 29 04:30",
      "o": 266.54,
@@ -764,7 +734,7 @@
     },
     {
      "t": "Tue Dec 29 09:30",
-     "o": 266.85,
+     "o": 266.83,
      "h": 267.69,
      "l": 266.7,
      "c": 267.24,
@@ -884,7 +854,7 @@
     },
     {
      "t": "Tue Dec 29 12:30",
-     "o": 266.64,
+     "o": 266.62,
      "h": 266.65,
      "l": 266.43,
      "c": 266.44,
@@ -1094,7 +1064,7 @@
     },
     {
      "t": "Tue Dec 29 18:00",
-     "o": 266.53,
+     "o": 266.5,
      "h": 266.57,
      "l": 266.41,
      "c": 266.46,
@@ -1141,6 +1111,36 @@
      "s": 2,
      "mk": "",
      "pat": false
+    },
+    {
+     "t": "Tue Dec 29 19:15",
+     "o": 266.54,
+     "h": 266.54,
+     "l": 266.54,
+     "c": 266.54,
+     "s": -2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 19:30",
+     "o": 266.58,
+     "h": 266.71,
+     "l": 266.58,
+     "c": 266.68,
+     "s": 2,
+     "mk": "",
+     "pat": false
+    },
+    {
+     "t": "Tue Dec 29 19:45",
+     "o": 266.7,
+     "h": 266.7,
+     "l": 266.69,
+     "c": 266.69,
+     "s": 1,
+     "mk": "",
+     "pat": false
     }
    ],
    "pattern": null
@@ -1164,8 +1164,8 @@
    "strike": 133,
    "entry": 132.87,
    "target": 129.01,
-   "exit": 135.3,
-   "note": "Swept the true open at 135.30. Waiting for a 4-hour candle to close back across 132.87.",
+   "exit": 135.82,
+   "note": "Swept the true open at 135.82. Waiting for a 4-hour candle to close back across 132.87.",
    "est": 394,
    "exp": "Fri, Jan 8, 2027"
   },
@@ -1186,8 +1186,8 @@
    "strike": 201,
    "entry": 201.0,
    "target": 189.57,
-   "exit": 209.69,
-   "note": "Swept the true open at 209.69. Waiting for a 4-hour candle to close back across 201.00.",
+   "exit": 209.75,
+   "note": "Swept the true open at 209.75. Waiting for a 4-hour candle to close back across 201.00.",
    "est": 738,
    "exp": "Fri, Jan 8, 2027"
   },
@@ -1236,183 +1236,17 @@
    "exp": "Fri, Jan 8, 2027"
   }
  ],
- "potential_day": [
-  {
-   "sym": "AAPL",
-   "dir": 1,
-   "strike": 343,
-   "entry": 342.7,
-   "target": 345.17,
-   "exit": 342.64,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 550,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ABNB",
-   "dir": 1,
-   "strike": 181,
-   "entry": 181.02,
-   "target": 183.0,
-   "exit": 181.0,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 417,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADBE",
-   "dir": 1,
-   "strike": 204,
-   "entry": 204.49,
-   "target": 208.04,
-   "exit": 204.49,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 614,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADI",
-   "dir": -1,
-   "strike": 357,
-   "entry": 357.01,
-   "target": 356.81,
-   "exit": 357.01,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1205,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADP",
-   "dir": 1,
-   "strike": 321,
-   "entry": 321.36,
-   "target": 321.51,
-   "exit": 321.36,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 577,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADSK",
-   "dir": 1,
-   "strike": 220,
-   "entry": 220.18,
-   "target": 220.33,
-   "exit": 220.18,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 622,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "AEP",
-   "dir": 1,
-   "strike": 126,
-   "entry": 126.41,
-   "target": 126.6,
-   "exit": 126.41,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 198,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ALAB",
-   "dir": -1,
-   "strike": 198,
-   "entry": 197.5,
-   "target": 195.6,
-   "exit": 197.5,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1496,
-   "exp": "Fri, Jan 8, 2027"
-  }
- ],
+ "potential_day": [],
  "low_cost": [
-  {
-   "sym": "KHC",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 25,
-   "est": 59,
-   "entry": 24.64,
-   "target": 24.7,
-   "exit": 24.64,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "CMCSA",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 28,
-   "est": 63,
-   "entry": 27.59,
-   "target": 27.68,
-   "exit": 27.47,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "KDP",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 34,
-   "est": 74,
-   "entry": 33.51,
-   "target": 33.55,
-   "exit": 33.51,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "CPRT",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 34,
-   "est": 76,
-   "entry": 34.05,
-   "target": 34.13,
-   "exit": 34.05,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "CSX",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 50,
-   "est": 81,
-   "entry": 50.13,
-   "target": 50.14,
-   "exit": 50.13,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "MNST",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 44,
-   "est": 84,
-   "entry": 44.31,
-   "target": 44.35,
-   "exit": 44.31,
-   "exp": "Fri, Jan 8, 2027"
-  },
   {
    "sym": "FAST",
    "kind": "Swing pick",
    "dir": -1,
-   "strike": 52,
+   "strike": 53,
    "est": 90,
-   "entry": 52.4,
+   "entry": 52.55,
    "target": 50.85,
    "exit": 53.32,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "FAST",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 52,
-   "est": 90,
-   "entry": 52.4,
-   "target": 52.8,
-   "exit": 52.4,
    "exp": "Fri, Jan 8, 2027"
   }
  ]
