@@ -1,6 +1,6 @@
 {
- "updated": "Dec 30, 2026 at 05:25 PM New York time",
- "updated_ms": 1798669505339,
+ "updated": "Dec 30, 2026 at 05:28 PM New York time",
+ "updated_ms": 1798669739152,
  "swing": [
   {
    "sym": "ADSK",
@@ -17,7 +17,7 @@
    "sym": "MSTR",
    "dir": -1,
    "strike": 64,
-   "entry": 64.38,
+   "entry": 64.16,
    "target": 57.11,
    "exit": 65.61,
    "why": "The sweep was above the true open (stock price $62.88), then a 4-hour candle finished back below it.",
@@ -554,7 +554,7 @@
      "o": 262.44,
      "h": 266.6,
      "l": 252.49,
-     "c": 262.52,
+     "c": 262.51,
      "s": 3,
      "mk": "sweep down",
      "pat": false
@@ -1156,7 +1156,7 @@
      "o": 262.45,
      "h": 262.61,
      "l": 262.45,
-     "c": 262.52,
+     "c": 262.51,
      "s": 1,
      "mk": "",
      "pat": false
