@@ -1,6 +1,6 @@
 {
- "updated": "Dec 30, 2026 at 08:36 PM New York time",
- "updated_ms": 1798681017779,
+ "updated": "Dec 31, 2026 at 03:36 AM New York time",
+ "updated_ms": 1798706167882,
  "swing": [
   {
    "sym": "ADSK",
@@ -10,7 +10,7 @@
    "target": 226.06,
    "exit": 215.18,
    "why": "The sweep was below the true open (stock price $219.80), then a 4-hour candle finished back above it.",
-   "est": 622,
+   "est": 592,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -21,7 +21,7 @@
    "target": 153.85,
    "exit": 167.18,
    "why": "The sweep was above the true open (stock price $165.00), then a 4-hour candle finished back below it.",
-   "est": 340,
+   "est": 336,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -32,7 +32,7 @@
    "target": 226.07,
    "exit": 236.91,
    "why": "The sweep was above the true open (stock price $234.29), then a 4-hour candle finished back below it.",
-   "est": 452,
+   "est": 445,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -43,7 +43,7 @@
    "target": 222.25,
    "exit": 231.99,
    "why": "The sweep was above the true open (stock price $229.10), then a 4-hour candle finished back below it.",
-   "est": 396,
+   "est": 395,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -54,7 +54,7 @@
    "target": 267.03,
    "exit": 275.43,
    "why": "The sweep was above the true open (stock price $271.94), then a 4-hour candle finished back below it.",
-   "est": 521,
+   "est": 514,
    "exp": "Fri, Jan 8, 2027"
   }
  ],
@@ -253,7 +253,7 @@
   "IWM (day): 15-minute pattern found, but the risk is larger than the gain"
  ],
  "iwm": {
-  "last": 266.58,
+  "last": 262.45,
   "reason_swing": "swept the true open, but no 4-hour candle finished back across it",
   "reason_day": "15-minute pattern found, but the risk is larger than the gain",
   "chart": {
@@ -1184,7 +1184,7 @@
    "target": 326.26,
    "exit": 269.8,
    "note": "Swept the true open at 269.80. Waiting for a 4-hour candle to close back across 277.25.",
-   "est": 1169,
+   "est": 1118,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1195,7 +1195,7 @@
    "target": 347.48,
    "exit": 360.0,
    "note": "Swept the true open at 360.00. Waiting for a 4-hour candle to close back across 355.67.",
-   "est": 555,
+   "est": 526,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1206,7 +1206,7 @@
    "target": 807.77,
    "exit": 694.16,
    "note": "Swept the true open at 694.16. Waiting for a 4-hour candle to close back across 736.90.",
-   "est": 4808,
+   "est": 4489,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1217,7 +1217,7 @@
    "target": 257.68,
    "exit": 274.1,
    "note": "Swept the true open at 274.10. Waiting for a 4-hour candle to close back across 266.13.",
-   "est": 974,
+   "est": 946,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1228,7 +1228,7 @@
    "target": 85.92,
    "exit": 90.99,
    "note": "Swept the true open at 90.99. Waiting for a 4-hour candle to close back across 89.75.",
-   "est": 160,
+   "est": 158,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1239,7 +1239,7 @@
    "target": 91.29,
    "exit": 85.83,
    "note": "Swept the true open at 85.83. Waiting for a 4-hour candle to close back across 88.31.",
-   "est": 221,
+   "est": 220,
    "exp": "Fri, Jan 8, 2027"
   },
   {
@@ -1261,155 +1261,10 @@
    "target": 484.07,
    "exit": 405.21,
    "note": "Swept the true open at 405.21. Waiting for a 4-hour candle to close back across 422.82.",
-   "est": 1827,
+   "est": 1624,
    "exp": "Fri, Jan 8, 2027"
   }
  ],
- "potential_day": [
-  {
-   "sym": "AAPL",
-   "dir": 1,
-   "strike": 340,
-   "entry": 339.88,
-   "target": 343.29,
-   "exit": 339.84,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 550,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADBE",
-   "dir": -1,
-   "strike": 201,
-   "entry": 201.46,
-   "target": 201.0,
-   "exit": 201.58,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 614,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ALAB",
-   "dir": -1,
-   "strike": 194,
-   "entry": 194.36,
-   "target": 193.12,
-   "exit": 194.36,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1496,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "AMAT",
-   "dir": -1,
-   "strike": 290,
-   "entry": 290.0,
-   "target": 288.44,
-   "exit": 290.92,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1520,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "AMD",
-   "dir": -1,
-   "strike": 471,
-   "entry": 470.72,
-   "target": 469.06,
-   "exit": 471.75,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 2525,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "AMZN",
-   "dir": 1,
-   "strike": 272,
-   "entry": 272.0,
-   "target": 275.43,
-   "exit": 271.76,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 521,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ANT",
-   "dir": 1,
-   "strike": 155,
-   "entry": 154.87,
-   "target": 154.99,
-   "exit": 154.22,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1023,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "APP",
-   "dir": -1,
-   "strike": 495,
-   "entry": 494.75,
-   "target": 491.56,
-   "exit": 494.75,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1819,
-   "exp": "Fri, Jan 8, 2027"
-  }
- ],
- "low_cost": [
-  {
-   "sym": "KHC",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 24,
-   "est": 59,
-   "entry": 24.01,
-   "target": 24.69,
-   "exit": 24.01,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "EXC",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 44,
-   "est": 60,
-   "entry": 43.62,
-   "target": 44.08,
-   "exit": 43.62,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "CMCSA",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 27,
-   "est": 63,
-   "entry": 27.28,
-   "target": 27.17,
-   "exit": 27.28,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "KDP",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 33,
-   "est": 74,
-   "entry": 33.01,
-   "target": 32.97,
-   "exit": 33.01,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "FAST",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 52,
-   "est": 90,
-   "entry": 51.85,
-   "target": 52.38,
-   "exit": 51.83,
-   "exp": "Fri, Jan 8, 2027"
-  }
- ]
+ "potential_day": [],
+ "low_cost": []
 }
