@@ -1,6 +1,6 @@
 {
- "updated": "Dec 31, 2026 at 09:55 PM New York time",
- "updated_ms": 1798772158494,
+ "updated": "Jan 01, 2027 at 05:47 AM New York time",
+ "updated_ms": 1798800425239,
  "swing": [
   {
    "sym": "GILD",
@@ -412,7 +412,7 @@
     },
     {
      "t": "Tue Dec 29 04:00",
-     "o": 266.6,
+     "o": 266.61,
      "h": 266.7,
      "l": 266.0,
      "c": 266.59,
@@ -532,6 +532,16 @@
     }
    ],
    "m15": [
+    {
+     "t": "Thu Dec 31 04:15",
+     "o": 261.43,
+     "h": 261.55,
+     "l": 261.37,
+     "c": 261.55,
+     "s": 1,
+     "mk": "",
+     "pat": false
+    },
     {
      "t": "Thu Dec 31 04:30",
      "o": 261.5,
@@ -904,7 +914,7 @@
     },
     {
      "t": "Thu Dec 31 14:00",
-     "o": 258.98,
+     "o": 258.78,
      "h": 259.4,
      "l": 258.77,
      "c": 259.0,
@@ -1034,7 +1044,7 @@
     },
     {
      "t": "Thu Dec 31 17:15",
-     "o": 259.44,
+     "o": 259.46,
      "h": 259.59,
      "l": 259.37,
      "c": 259.54,
@@ -1067,18 +1077,8 @@
      "o": 259.45,
      "h": 259.55,
      "l": 259.45,
-     "c": 259.52,
+     "c": 259.55,
      "s": 2,
-     "mk": "",
-     "pat": false
-    },
-    {
-     "t": "Thu Dec 31 18:15",
-     "o": 259.46,
-     "h": 259.46,
-     "l": 259.3,
-     "c": 259.3,
-     "s": -2,
      "mk": "",
      "pat": false
     },
@@ -1088,7 +1088,7 @@
      "h": 259.45,
      "l": 259.35,
      "c": 259.35,
-     "s": 1,
+     "s": -2,
      "mk": "",
      "pat": false
     },
@@ -1226,151 +1226,6 @@
    "exp": "Fri, Jan 8, 2027"
   }
  ],
- "potential_day": [
-  {
-   "sym": "AAPL",
-   "dir": 1,
-   "strike": 337,
-   "entry": 337.01,
-   "target": 340.22,
-   "exit": 336.87,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 506,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ABNB",
-   "dir": -1,
-   "strike": 177,
-   "entry": 177.0,
-   "target": 176.61,
-   "exit": 177.5,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 387,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADBE",
-   "dir": -1,
-   "strike": 201,
-   "entry": 201.03,
-   "target": 199.61,
-   "exit": 201.15,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 506,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADI",
-   "dir": -1,
-   "strike": 350,
-   "entry": 350.27,
-   "target": 347.0,
-   "exit": 350.27,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1124,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADP",
-   "dir": -1,
-   "strike": 318,
-   "entry": 317.7,
-   "target": 317.4,
-   "exit": 317.81,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 546,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ADSK",
-   "dir": -1,
-   "strike": 216,
-   "entry": 215.9,
-   "target": 214.63,
-   "exit": 215.9,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 569,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "AEP",
-   "dir": -1,
-   "strike": 124,
-   "entry": 123.73,
-   "target": 123.24,
-   "exit": 123.77,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 173,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "ALAB",
-   "dir": -1,
-   "strike": 191,
-   "entry": 191.19,
-   "target": 188.78,
-   "exit": 191.38,
-   "note": "The 4-hour direction is set. Waiting for a 15-minute Strat pattern.",
-   "est": 1403,
-   "exp": "Fri, Jan 8, 2027"
-  }
- ],
- "low_cost": [
-  {
-   "sym": "KHC",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 24,
-   "est": 52,
-   "entry": 24.04,
-   "target": 23.86,
-   "exit": 24.04,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "CMCSA",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 27,
-   "est": 56,
-   "entry": 27.16,
-   "target": 27.05,
-   "exit": 27.16,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "EXC",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 43,
-   "est": 58,
-   "entry": 43.2,
-   "target": 43.59,
-   "exit": 43.2,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "KDP",
-   "kind": "Day potential",
-   "dir": -1,
-   "strike": 33,
-   "est": 63,
-   "entry": 33.01,
-   "target": 32.81,
-   "exit": 33.01,
-   "exp": "Fri, Jan 8, 2027"
-  },
-  {
-   "sym": "CSX",
-   "kind": "Day potential",
-   "dir": 1,
-   "strike": 49,
-   "est": 71,
-   "entry": 49.15,
-   "target": 49.58,
-   "exit": 49.15,
-   "exp": "Fri, Jan 8, 2027"
-  }
- ]
+ "potential_day": [],
+ "low_cost": []
 }
