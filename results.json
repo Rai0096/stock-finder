@@ -1,6 +1,6 @@
 {
- "updated": "Jan 01, 2027 at 07:08 PM New York time",
- "updated_ms": 1798848513275,
+ "updated": "Jan 02, 2027 at 01:04 AM New York time",
+ "updated_ms": 1798869853129,
  "swing": [
   {
    "sym": "GILD",
@@ -11,7 +11,7 @@
    "exit": 167.18,
    "why": "The sweep was above the true open (stock price $165.00), then a 4-hour candle finished back below it.",
    "est": 330,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "ORLY",
@@ -22,7 +22,7 @@
    "exit": 90.99,
    "why": "The sweep was above the true open (stock price $89.75), then a 4-hour candle finished back below it.",
    "est": 158,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   }
  ],
  "day": [],
@@ -1146,7 +1146,7 @@
    "exit": 347.0,
    "note": "Swept the true open at 347.00. Waiting for a 4-hour candle to close back across 354.90.",
    "est": 1124,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "ALAB",
@@ -1157,7 +1157,7 @@
    "exit": 188.78,
    "note": "Swept the true open at 188.78. Waiting for a 4-hour candle to close back across 199.60.",
    "est": 1403,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "APP",
@@ -1168,7 +1168,7 @@
    "exit": 481.49,
    "note": "Swept the true open at 481.49. Waiting for a 4-hour candle to close back across 494.53.",
    "est": 1754,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "ARM",
@@ -1179,7 +1179,7 @@
    "exit": 169.65,
    "note": "Swept the true open at 169.65. Waiting for a 4-hour candle to close back across 177.80.",
    "est": 919,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "CDNS",
@@ -1190,7 +1190,7 @@
    "exit": 266.39,
    "note": "Swept the true open at 266.39. Waiting for a 4-hour candle to close back across 277.25.",
    "est": 1049,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "NBIS",
@@ -1201,7 +1201,7 @@
    "exit": 84.9,
    "note": "Swept the true open at 84.90. Waiting for a 4-hour candle to close back across 90.50.",
    "est": 610,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "NVDA",
@@ -1212,7 +1212,7 @@
    "exit": 133.91,
    "note": "Swept the true open at 133.91. Waiting for a 4-hour candle to close back across 138.18.",
    "est": 548,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   },
   {
    "sym": "PDD",
@@ -1223,7 +1223,7 @@
    "exit": 85.61,
    "note": "Swept the true open at 85.61. Waiting for a 4-hour candle to close back across 88.31.",
    "est": 210,
-   "exp": "Fri, Jan 8, 2027"
+   "exp": "Fri, Jan 15, 2027"
   }
  ],
  "potential_day": [],
